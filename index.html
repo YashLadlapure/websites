@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Websites for Pune businesses · Yash Ladlapure</title>
+<meta name="description" content="Simple, fast websites for clinics, salons, classes, gyms and cafés in Pune. A free draft homepage first, and you pay only if you like it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f5f0;--ink:#12110f;--muted:#5d5a52;--rule:#d8d4c9;
+  --hot:#c2371f;--hot-d:#a52b16;
+  --site:#0f766e;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:#a9a598 var(--paper)}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--hot);color:#fff}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:28px;padding-right:28px}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+
+header{border-bottom:1px solid var(--rule)}
+.top{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.logo i{display:inline-block;width:9px;height:9px;background:var(--hot);border-radius:50%;margin-left:3px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#2a2825;transform:translateY(-2px)}
+.btn.hot{background:var(--hot)}
+.btn.hot:hover{background:var(--hot-d)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:84px}
+h1{font-size:clamp(40px,5.6vw,74px);line-height:1.03;letter-spacing:-.028em;font-weight:800;text-wrap:balance}
+h1 em{font-style:normal;color:var(--hot)}
+.lead{margin-top:22px;font-size:19px;color:var(--muted);max-width:46ch}
+.maker{margin-top:34px;padding:22px;border:1px solid var(--rule);border-radius:18px;background:#fff;box-shadow:0 18px 40px -18px rgba(18,17,15,.28)}
+.maker label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.maker input[type=text]{width:100%;font:600 18px "DM Sans",sans-serif;padding:13px 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink)}
+.maker input[type=text]:focus{outline:none;border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{font:500 14px "DM Sans",sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.swatches{display:flex;gap:10px;margin:14px 0 18px;align-items:center}
+.swatches span{font-size:13px;font-weight:600;margin-right:4px}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--rule);cursor:pointer}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+.maker .btn{width:100%;text-align:center}
+.tiny{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* the live preview */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:640px}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;background:var(--site);opacity:.16;filter:blur(70px);transition:background .5s}
+.phone{position:relative;width:292px;border-radius:38px;background:#12110f;padding:11px;box-shadow:0 30px 60px -20px rgba(18,17,15,.45),0 10px 20px rgba(18,17,15,.18);transform:rotate(2.2deg)}
+.screen{border-radius:28px;background:#fff;overflow:hidden;min-height:500px;display:flex;flex-direction:column}
+.s-bar{padding:14px 16px;font:800 16px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;border-bottom:1px solid #eee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-hero{background:var(--site);color:#fff;padding:26px 18px 28px;transition:background .5s}
+.s-hero .s-title{font:800 25px/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.s-hero p{font-size:12.5px;opacity:.88;margin-top:8px}
+.s-btn{display:inline-block;margin-top:16px;background:#fff;color:#12110f;font-weight:600;font-size:12.5px;padding:9px 15px;border-radius:8px}
+.s-list{padding:6px 16px}
+.s-list div{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eee;font-size:13px;font-weight:500}
+.s-list b{color:var(--site);font-size:12px;transition:color .5s}
+.s-hours{margin:12px 16px;padding:10px 12px;border-radius:10px;background:#f4f3ef;font-size:12px;color:#55524a}
+.s-wa{margin:auto 16px 16px;background:var(--site);color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:600;font-size:13px;transition:background .5s}
+.search{position:relative;margin-top:-20px;left:-34px;width:300px;z-index:2;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:14px 16px;box-shadow:0 18px 34px -12px rgba(18,17,15,.3);transform:rotate(-2.4deg)}
+.search small{display:block;font-size:11px;color:#6a675e}
+.search strong{display:block;font:700 16px "DM Sans",sans-serif;color:#1a3fa8;margin:2px 0}
+.search .meta{font-size:12px;color:#55524a}
+.search .site{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:600;color:#fff;background:var(--site);border-radius:6px;padding:3px 9px;transition:background .5s}
+.pop{animation:pop .45s var(--ease)}
+@keyframes pop{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* sections */
+section{padding:76px 0;border-top:1px solid var(--rule)}
+h2{font-size:clamp(30px,4.2vw,50px);letter-spacing:-.035em;line-height:1.04;font-weight:800;max-width:20ch;text-wrap:balance;margin-bottom:38px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:#fff}
+.step{padding:30px 28px;border-right:1px solid var(--rule)}
+.step:last-child{border-right:0}
+.step b{display:block;font:700 40px/1 "Bricolage Grotesque",sans-serif;color:var(--hot);letter-spacing:-.05em;margin-bottom:12px}
+.step h3{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15.5px}
+
+.sample{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+.shot{border-radius:16px;border:1px solid var(--rule);overflow:hidden;box-shadow:0 26px 50px -24px rgba(18,17,15,.35)}
+.shot img{display:block;width:100%}
+.sample h3{font-size:26px;letter-spacing:-.03em;margin-bottom:10px}
+.sample p{color:var(--muted);margin-bottom:18px}
+.link{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+
+.inc{columns:2;column-gap:48px;list-style:none;font-size:17px}
+.inc li{padding:13px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
+.inc li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--hot);border-radius:50%;margin-right:14px}
+
+.price{border-top:1px solid var(--ink)}
+.p-row{display:grid;grid-template-columns:1.2fr 2fr auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--rule)}
+.p-row h3{font-size:22px;letter-spacing:-.02em}
+.p-row p{color:var(--muted)}
+.p-row .amt{font:800 26px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.note{margin-top:18px;font-size:14px;color:var(--muted)}
+
+details{border-bottom:1px solid var(--rule);padding:20px 0}
+summary{cursor:pointer;font:700 20px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:500;color:var(--hot);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted);max-width:62ch}
+
+.cta{background:var(--ink);color:#fff;border-top:0}
+.cta h2{color:#fff;max-width:16ch}
+.cta p{color:#c9c5b8;font-size:18px;margin-bottom:26px;max-width:46ch}
+footer{background:var(--ink);color:#9d998c;font-size:13px;padding:0 0 34px}
+footer .wrap{border-top:1px solid #34322d;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(prefers-reduced-motion:no-preference){
+  .hero h1,.hero .lead,.maker{animation:rise .8s var(--ease) both}
+  .hero .lead{animation-delay:.07s}.maker{animation-delay:.14s}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:34px;padding-top:44px;padding-bottom:60px}
+  .stage{min-height:0}
+  .search{left:-14px}
+  .steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--rule)}.step:last-child{border-bottom:0}
+  .sample{grid-template-columns:1fr;gap:26px}
+  .inc{columns:1}
+  .p-row{grid-template-columns:1fr auto;gap:6px 18px}.p-row p{grid-column:1/-1;order:3}
+  .top .btn{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#top">Yash Ladlapure<i></i></a>
+  <a class="btn hot" href="https://wa.me/918180033454?text=Hi%20Yash%2C%20I%27d%20like%20a%20free%20draft%20homepage%20for%20my%20business." data-wa>Get my free draft</a>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>Be the business people <em>find</em> on Google.</h1>
+    <p class="lead">I build simple, fast websites for clinics, salons, classes, gyms and cafés in Pune. You get a free draft homepage first, and you pay only if you like it.</p>
+
+    <form class="maker" id="maker" autocomplete="off">
+      <label for="biz">Type your business name and watch the preview update</label>
+      <input type="text" id="biz" maxlength="30" value="Sunrise Dental" aria-describedby="hint">
+      <div class="row" id="types" role="group" aria-label="Business type"></div>
+      <div class="swatches" id="swatches" role="group" aria-label="Colour"><span>Colour</span></div>
+      <a class="btn hot" id="go" href="#">Build this for me, free draft</a>
+      <p class="tiny" id="hint">This is a live preview with example details. Your real site uses your own services, prices, photos and timings.</p>
+    </form>
+  </div>
+
+  <div class="stage" aria-live="polite">
+    <div class="glow" id="glow"></div>
+    <div class="phone">
+      <div class="screen">
+        <div class="s-bar" id="s-name">Sunrise Dental</div>
+        <div class="s-hero" id="s-hero">
+          <div class="s-title" id="s-tag">Gentle care for the whole family</div>
+          <p id="s-sub">Pune</p>
+          <span class="s-btn" id="s-cta">Book a visit</span>
+        </div>
+        <div class="s-list" id="s-list"></div>
+        <div class="s-hours" id="s-hours">Open today</div>
+        <div class="s-wa" id="s-wa">Chat on WhatsApp</div>
+      </div>
+    </div>
+    <div class="search" aria-hidden="true">
+      <small>Google search · near you</small>
+      <strong id="g-name">Sunrise Dental</strong>
+      <span class="meta" id="g-meta">Pune · Dental clinic · ★ 4.9</span><br>
+      <span class="site" id="g-site">Website</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>From message to live site in about a week.</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>You send the basics</h3><p>Your business name, what you offer, your timings and a few photos. A WhatsApp message is enough.</p></div>
+      <div class="step"><b>2</b><h3>I build a free draft</h3><p>A real homepage with your details, usually the same day. Look at it on your phone and tell me what to change.</p></div>
+      <div class="step"><b>3</b><h3>You like it, it goes live</h3><p>You pay only then. I connect your Google Maps listing and your WhatsApp button, and show you how to ask for edits.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap sample">
+    <div class="shot"><img src="clinic-shot.png" alt="Sample clinic website on a desktop screen" width="1280" height="820"></div>
+    <div>
+      <h3>A sample, so you can judge the quality first.</h3>
+      <p>Services with prices, opening hours, doctors and a booking form that works on a phone. The details are placeholders, and yours would carry your own name and photos.</p>
+      <a class="link" href="clinic.html">Open the sample site</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What every site includes.</h2>
+    <ul class="inc">
+      <li>Works well on phones, where most people look</li>
+      <li>A WhatsApp button for bookings and enquiries</li>
+      <li>Your services and prices, clearly listed</li>
+      <li>Opening hours and a Google Maps location</li>
+      <li>Your photos, shown properly</li>
+      <li>Your Google listing linked to the site</li>
+      <li>Fast loading, with no heavy extras</li>
+      <li>Small edits after launch, on request</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Simple prices, agreed before I start.</h2>
+    <div class="price">
+      <div class="p-row"><h3>One-page site</h3><p>Everything a customer needs on one clean page.</p><span class="amt">from ₹6,000</span></div>
+      <div class="p-row"><h3>Five-page site</h3><p>Home, services, about, gallery and contact.</p><span class="amt">from ₹12,000</span></div>
+      <div class="p-row"><h3>Monthly upkeep</h3><p>Small edits and changes to prices or photos.</p><span class="amt">₹500 / month</span></div>
+    </div>
+    <p class="note">These are starting prices. I confirm the final price in writing before work begins, and the first draft is free.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Questions people ask.</h2>
+    <details><summary>Is the draft really free?</summary><p>Yes. I build a draft homepage with your details first. If you don't like it, you owe nothing.</p></details>
+    <details><summary>Do I need to know anything technical?</summary><p>No. You send your details on WhatsApp and I handle the rest, including the Google Maps and WhatsApp setup.</p></details>
+    <details><summary>Can I change things later?</summary><p>Yes. Send me the change on WhatsApp. Small edits are covered by the monthly upkeep.</p></details>
+    <details><summary>Who owns the site?</summary><p>You do. The content, the photos and the business name are yours.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Send me your business name on WhatsApp.</h2>
+    <p>I'll reply with a free draft homepage for your business.</p>
+    <a class="btn hot" href="https://wa.me/918180033454?text=Hi%20Yash%2C%20I%27d%20like%20a%20free%20draft%20homepage%20for%20my%20business." data-wa>Message Yash on WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Yash Ladlapure · Pune</span><span>WhatsApp +91 81800 33454</span></div></footer>
+
+<script>
+(function(){
+  var TYPES={
+    clinic:{label:'Clinic',kind:'Dental clinic',tag:'Gentle care for the whole family',cta:'Book a visit',hours:'Mon to Sat · 10 am – 8 pm',svc:[['Check-up and cleaning','from ₹500'],['Fillings and root canal','from ₹800'],['Braces and aligners','from ₹25,000']]},
+    salon:{label:'Salon',kind:'Hair and beauty salon',tag:'Cuts, colour and care, by appointment',cta:'Book a slot',hours:'Every day · 10 am – 9 pm',svc:[['Haircut and styling','from ₹300'],['Colour and highlights','from ₹1,500'],['Bridal and party makeup','on enquiry']]},
+    coaching:{label:'Classes',kind:'Coaching classes',tag:'Small batches. Clear results.',cta:'Enquire now',hours:'Mon to Sat · 4 pm – 9 pm',svc:[['11th and 12th batches','see fees'],['Weekly tests','included'],['Doubt-solving sessions','included']]},
+    gym:{label:'Gym',kind:'Gym and fitness',tag:'Train with a plan, not a guess',cta:'Join today',hours:'Every day · 5 am – 10 pm',svc:[['Strength and cardio','monthly'],['Personal training','on request'],['Diet guidance','included']]},
+    cafe:{label:'Café',kind:'Café and bakery',tag:'Fresh coffee, baked every morning',cta:'See the menu',hours:'Every day · 8 am – 11 pm',svc:[['Coffee and tea','from ₹80'],['Sandwiches and bakes','from ₹120'],['Weekend brunch','from ₹350']]}
+  };
+  var COLORS=['#0f766e','#c2371f','#1d4ed8','#92400e','#12110f'];
+  var state={name:'Sunrise Dental',type:'clinic',color:COLORS[0]};
+
+  var $=function(id){return document.getElementById(id)};
+  var typesEl=$('types'),swEl=$('swatches'),input=$('biz');
+
+  Object.keys(TYPES).forEach(function(k){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=TYPES[k].label;b.dataset.k=k;
+    b.setAttribute('aria-pressed',k===state.type);
+    b.addEventListener('click',function(){state.type=k;
+      var defaults={clinic:'Sunrise Dental',salon:'Glow Studio',coaching:'Aarambh Classes',gym:'Ironworks Fitness',cafe:'Brew & Crumb'};
+      if(Object.keys(defaults).some(function(d){return defaults[d]===input.value})){input.value=defaults[k];state.name=input.value}
+      render(true)});
+    typesEl.appendChild(b)});
+
+  COLORS.forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.className='sw';b.style.background=c;b.dataset.c=c;b.setAttribute('aria-label','Colour '+c);
+    b.setAttribute('aria-pressed',c===state.color);
+    b.addEventListener('click',function(){state.color=c;render(false)});swEl.appendChild(b)});
+
+  input.addEventListener('input',function(){state.name=input.value.trim()||'Your business';render(false)});
+
+  function render(animate){
+    var t=TYPES[state.type];
+    document.documentElement.style.setProperty('--site',state.color);
+    $('s-name').textContent=state.name;$('g-name').textContent=state.name;
+    $('s-tag').textContent=t.tag;$('s-sub').textContent='Pune · '+t.kind;$('s-cta').textContent=t.cta;
+    $('s-hours').textContent=t.hours;$('s-wa').textContent='Chat on WhatsApp';
+    $('g-meta').textContent='Pune · '+t.kind+' · ★ 4.9';
+    var list=$('s-list');list.textContent='';
+    t.svc.forEach(function(s){var d=document.createElement('div');var a=document.createElement('span');a.textContent=s[0];var b=document.createElement('b');b.textContent=s[1];d.appendChild(a);d.appendChild(b);list.appendChild(d)});
+    typesEl.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.k===state.type)});
+    swEl.querySelectorAll('.sw').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.c===state.color)});
+    var msg='Hi Yash, I run '+state.name+' ('+t.kind.toLowerCase()+') in Pune. I would like a free draft homepage.';
+    $('go').href='https://wa.me/918180033454?text='+encodeURIComponent(msg);
+    if(animate){['s-hero','s-list'].forEach(function(id){var e=$(id);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')})}
+  }
+  render(false);
+})();
+</script>
+</body>
+</html>
