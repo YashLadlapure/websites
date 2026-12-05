@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sample: Glow Studio, Salon in Pune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#161314;--card:#201b1c;--ink:#f4ede6;--muted:#b9aca2;--line:#38302f;--gold:#d9a273}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.note{background:#0d0b0c;color:#cfc4ba;font-size:12px;text-align:center;padding:8px 12px}
+.note a{text-decoration:underline;margin-left:8px}
+header{position:sticky;top:0;z-index:5;background:rgba(22,19,20,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:25px;letter-spacing:.02em;text-decoration:none}
+.logo span{color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:#1a1412;font-weight:700;font-size:14px;padding:12px 22px;border-radius:999px;text-decoration:none}
+.btn.line{background:none;color:var(--ink);border:1px solid #5a4e4b;margin-left:10px}
+.hero{padding:70px 0 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,8vw,86px);line-height:.98;font-weight:600;letter-spacing:-.01em}
+h1 i{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;max-width:42ch;margin:20px 0 28px}
+.art{aspect-ratio:4/5;border-radius:200px 200px 24px 24px;background:radial-gradient(120% 80% at 30% 20%,#e7bf97 0%,#b3764c 45%,#4a2d24 100%);position:relative;overflow:hidden}
+.art::after{content:"Your photo here";position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,5vw,48px);font-weight:600;margin-bottom:26px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.m{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.m b{font-weight:600}.m small{display:block;color:var(--muted);font-size:13px}
+.m span{color:var(--gold);font-weight:700;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ph{aspect-ratio:1;border-radius:16px;background:linear-gradient(145deg,#3a2c2a,#241d1d);display:grid;place-items:center;color:#6b5d57;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.ph:nth-child(2){background:linear-gradient(145deg,#5b3d2e,#2b1f1b)}.ph:nth-child(3){background:linear-gradient(145deg,#8a5a3b,#3a261d)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.info p{color:var(--muted)}.info strong{display:block;color:var(--ink);margin-bottom:4px}
+form{display:grid;gap:12px;max-width:480px}
+input,select{font:inherit;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#ok{display:none;color:var(--gold);font-weight:600}
+footer{padding:26px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}.art{max-width:300px;order:-1;margin:0 auto}.menu,.info{grid-template-columns:1fr}.grid3{gap:10px}}
+</style>
+</head>
+<body>
+<div class="note">Sample design. Name, prices and details are placeholders.<a href="index.html#samples" target="_top">All samples</a></div>
+<header><div class="wrap nav"><a class="logo" href="#top">Glow<span>Studio</span></a><a class="btn" href="#book">Book a slot</a></div></header>
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>Hair and beauty, <i>done well.</i></h1>
+    <p>Cuts, colour and bridal looks in Kothrud, Pune. Book your slot in a minute and arrive to a chair that is ready for you.</p>
+    <a class="btn" href="#book">Book a slot</a><a class="btn line" href="#menu">See the menu</a>
+  </div>
+  <div class="art" role="img" aria-label="Placeholder for a salon photo"></div>
+</div>
+<section id="menu"><div class="wrap">
+  <h2>Services and prices</h2>
+  <div class="menu">
+    <div class="m"><div><b>Haircut and styling</b><small>Wash, cut and blow-dry</small></div><span>from ₹300</span></div>
+    <div class="m"><div><b>Colour and highlights</b><small>Global colour, balayage</small></div><span>from ₹1,500</span></div>
+    <div class="m"><div><b>Facial and cleanup</b><small>For every skin type</small></div><span>from ₹700</span></div>
+    <div class="m"><div><b>Hair spa</b><small>Deep conditioning treatment</small></div><span>from ₹900</span></div>
+    <div class="m"><div><b>Bridal and party makeup</b><small>Trial available</small></div><span>on enquiry</span></div>
+    <div class="m"><div><b>Manicure and pedicure</b><small>Classic and gel</small></div><span>from ₹500</span></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>Our work</h2>
+  <div class="grid3"><div class="ph">Photo</div><div class="ph">Photo</div><div class="ph">Photo</div></div>
+</div></section>
+<section><div class="wrap info">
+  <div><h2 style="font-size:34px">Visit us</h2><p><strong>Address</strong>Placeholder address, Kothrud, Pune</p><br><p><strong>Hours</strong>Every day, 10 am to 9 pm</p></div>
+  <div id="book"><h2 style="font-size:34px">Book a slot</h2>
+  <form id="f"><input required placeholder="Your name"><input required type="tel" placeholder="Phone number"><select><option>Haircut and styling</option><option>Colour</option><option>Facial</option><option>Bridal makeup</option></select><button class="btn" type="submit" style="border:0;cursor:pointer">Request a slot</button><p id="ok">This is a demo form, so nothing was sent.</p></form></div>
+</div></section>
+</main>
+<footer><div class="wrap">Glow Studio · Kothrud, Pune · Placeholder details · Sample design</div></footer>
+<script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'});</script>
+</body>
+</html>

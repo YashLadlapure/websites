@@ -5,171 +5,290 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Websites for Pune businesses · Yash Ladlapure</title>
-<meta name="description" content="Simple, fast websites for clinics, salons, classes, gyms and cafés in Pune. A free draft homepage first, and you pay only if you like it.">
+<meta name="description" content="Fast, friendly websites for clinics, salons, classes, gyms, cafés and restaurants in Pune. A free draft homepage first, and you pay only if you like it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* world: the neighbourhood shop signboard. Bold colour blocks, thick ink outlines, stickers. */
 :root{
-  --paper:#f7f5f0;--ink:#12110f;--muted:#5d5a52;--rule:#d8d4c9;
-  --hot:#c2371f;--hot-d:#a52b16;
+  --sun:#ffc933;--ink:#15120f;--tomato:#f0432a;--mint:#bdeed3;--sky:#cfe6fb;--white:#fff;--soft:#fff8de;
   --site:#0f766e;
   --ease:cubic-bezier(.16,1,.3,1);
+  --b:2.5px solid var(--ink);
+  --shadow:6px 6px 0 var(--ink);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scrollbar-color:#a9a598 var(--paper)}
-body{font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-::selection{background:var(--hot);color:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:84px;scrollbar-color:var(--ink) var(--sun)}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--white);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--ink);color:var(--sun)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1160px;margin:0 auto;padding-left:28px;padding-right:28px}
-h1,h2,h3,.display{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:28px;padding-right:28px}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--ink);color:var(--sun);text-decoration:none;font-weight:600;font-size:16px;padding:15px 26px;border-radius:14px;border:var(--b);cursor:pointer;font-family:inherit;box-shadow:4px 4px 0 var(--tomato);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tomato)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tomato)}
+.btn svg{width:19px;height:19px}
+.btn.sun{background:var(--sun);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn.sun:hover{box-shadow:6px 6px 0 var(--ink)}
 
-header{border-bottom:1px solid var(--rule)}
-.top{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
-.logo i{display:inline-block;width:9px;height:9px;background:var(--hot);border-radius:50%;margin-left:3px}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;transition:transform .2s var(--ease),background .2s}
-.btn:hover{background:#2a2825;transform:translateY(-2px)}
-.btn.hot{background:var(--hot)}
-.btn.hot:hover{background:var(--hot-d)}
+/* signboard header */
+header{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;height:68px;gap:18px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none;color:var(--sun);white-space:nowrap}
+.logo span{display:inline-block;background:var(--sun);color:var(--ink);padding:0 7px;border-radius:7px;margin-right:6px;transform:rotate(-4deg)}
+.top nav{display:flex;gap:28px;font-size:15px}
+.top nav a{text-decoration:none;color:#e8e3d6;transition:color .2s}
+.top nav a:hover{color:var(--sun)}
+.top .btn{padding:11px 18px;font-size:14px;box-shadow:3px 3px 0 var(--tomato)}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:84px}
-h1{font-size:clamp(40px,5.6vw,74px);line-height:1.03;letter-spacing:-.028em;font-weight:800;text-wrap:balance}
-h1 em{font-style:normal;color:var(--hot)}
-.lead{margin-top:22px;font-size:19px;color:var(--muted);max-width:46ch}
-.maker{margin-top:34px;padding:22px;border:1px solid var(--rule);border-radius:18px;background:#fff;box-shadow:0 18px 40px -18px rgba(18,17,15,.28)}
-.maker label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-.maker input[type=text]{width:100%;font:600 18px "DM Sans",sans-serif;padding:13px 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink)}
-.maker input[type=text]:focus{outline:none;border-color:var(--ink)}
+/* ticker */
+.ticker{background:var(--tomato);color:var(--ink);border-bottom:var(--b);overflow:hidden;white-space:nowrap;font:800 15px "Bricolage Grotesque",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.ticker .run{display:inline-flex;gap:0;padding:10px 0;animation:run 28s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:18px;padding-right:18px}
+.ticker svg{width:14px;height:14px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* hero on a sun-yellow wall */
+.hero-bg{background:var(--sun);border-bottom:var(--b);position:relative;overflow:hidden}
+.hero-bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(21,18,15,.13) 1.4px,transparent 1.6px);background-size:22px 22px;pointer-events:none}
+.hero{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center;padding-top:60px;padding-bottom:78px}
+h1{font-size:clamp(42px,5.8vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+h1 .u{position:relative;display:inline-block;white-space:nowrap}
+h1 .u svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em;overflow:visible}
+h1 .u path{stroke:var(--tomato);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1s .5s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lead{margin-top:24px;font-size:19px;max-width:44ch;font-weight:500}
+.maker{margin-top:30px;padding:22px;border:var(--b);border-radius:20px;background:var(--white);box-shadow:var(--shadow);position:relative}
+.maker label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.maker input[type=text]{width:100%;font:700 19px "DM Sans",sans-serif;padding:13px 14px;border:var(--b);border-radius:12px;background:var(--soft);color:var(--ink)}
+.maker input[type=text]:focus{outline:3px solid var(--tomato);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.chip{font:500 14px "DM Sans",sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
-.chip:hover{border-color:var(--ink)}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip{font:600 14px "DM Sans",sans-serif;padding:7px 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:transform .15s var(--ease),background .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--sun)}
 .swatches{display:flex;gap:10px;margin:14px 0 18px;align-items:center}
 .swatches span{font-size:13px;font-weight:600;margin-right:4px}
-.sw{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--rule);cursor:pointer}
-.sw[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
-.maker .btn{width:100%;text-align:center}
-.tiny{font-size:12.5px;color:var(--muted);margin-top:10px}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;transition:transform .15s var(--ease)}
+.sw:hover{transform:scale(1.15) rotate(-6deg)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--ink)}
+.maker .btn{width:100%}
+.tiny{font-size:12.5px;margin-top:11px;color:#46413a}
 
-/* the live preview */
-.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:640px}
-.glow{position:absolute;width:420px;height:420px;border-radius:50%;background:var(--site);opacity:.16;filter:blur(70px);transition:background .5s}
-.phone{position:relative;width:292px;border-radius:38px;background:#12110f;padding:11px;box-shadow:0 30px 60px -20px rgba(18,17,15,.45),0 10px 20px rgba(18,17,15,.18);transform:rotate(2.2deg)}
-.screen{border-radius:28px;background:#fff;overflow:hidden;min-height:500px;display:flex;flex-direction:column}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:650px;perspective:1100px}
+.tilt{transition:transform .25s var(--ease);transform-style:preserve-3d}
+.phone{position:relative;width:292px;border-radius:40px;background:var(--ink);padding:11px;box-shadow:10px 10px 0 rgba(21,18,15,.22)}
+.screen{border-radius:30px;background:#fff;overflow:hidden;min-height:500px;display:flex;flex-direction:column}
 .s-bar{padding:14px 16px;font:800 16px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;border-bottom:1px solid #eee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s-hero{background:var(--site);color:#fff;padding:26px 18px 28px;transition:background .5s}
 .s-hero .s-title{font:800 25px/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
-.s-hero p{font-size:12.5px;opacity:.88;margin-top:8px}
+.s-hero p{font-size:12.5px;opacity:.92;margin-top:8px}
 .s-btn{display:inline-block;margin-top:16px;background:#fff;color:#12110f;font-weight:600;font-size:12.5px;padding:9px 15px;border-radius:8px}
 .s-list{padding:6px 16px}
 .s-list div{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eee;font-size:13px;font-weight:500}
 .s-list b{color:var(--site);font-size:12px;transition:color .5s}
 .s-hours{margin:12px 16px;padding:10px 12px;border-radius:10px;background:#f4f3ef;font-size:12px;color:#55524a}
 .s-wa{margin:auto 16px 16px;background:var(--site);color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:600;font-size:13px;transition:background .5s}
-.search{position:relative;margin-top:-20px;left:-34px;width:300px;z-index:2;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:14px 16px;box-shadow:0 18px 34px -12px rgba(18,17,15,.3);transform:rotate(-2.4deg)}
-.search small{display:block;font-size:11px;color:#6a675e}
+.search{position:relative;margin-top:-18px;left:-36px;width:300px;z-index:2;background:#fff;border:var(--b);border-radius:16px;padding:13px 16px;box-shadow:5px 5px 0 var(--ink);transform:rotate(-2deg)}
+.search small{display:block;font-size:11px;color:#5d594f}
 .search strong{display:block;font:700 16px "DM Sans",sans-serif;color:#1a3fa8;margin:2px 0}
-.search .meta{font-size:12px;color:#55524a}
+.search .meta{font-size:12px;color:#46413a}
 .search .site{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:600;color:#fff;background:var(--site);border-radius:6px;padding:3px 9px;transition:background .5s}
-.pop{animation:pop .45s var(--ease)}
-@keyframes pop{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pop{animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* rotating sticker */
+.badge{position:absolute;right:-6px;top:22px;width:132px;height:132px;z-index:3}
+.badge .disc{position:absolute;inset:0;border-radius:50%;background:var(--tomato);border:var(--b);box-shadow:4px 4px 0 var(--ink)}
+.badge svg{position:absolute;inset:0;animation:spin 16s linear infinite}
+.badge text{font:800 12.5px "Bricolage Grotesque",sans-serif;letter-spacing:.14em;fill:var(--ink);text-transform:uppercase}
+.badge b{position:absolute;inset:0;display:grid;place-items:center;font:800 26px "Bricolage Grotesque",sans-serif;color:var(--ink);letter-spacing:-.03em;transform:rotate(-8deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* trust */
+.trust{background:var(--ink);color:#fff}
+.trust ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.trust li{display:flex;align-items:center;gap:12px;padding:20px 18px;font-weight:600;font-size:15px;border-right:1px solid #3a352e}
+.trust li:last-child{border-right:0}
+.trust svg{width:23px;height:23px;flex:none;color:var(--sun)}
 
 /* sections */
-section{padding:76px 0;border-top:1px solid var(--rule)}
-h2{font-size:clamp(30px,4.2vw,50px);letter-spacing:-.035em;line-height:1.04;font-weight:800;max-width:20ch;text-wrap:balance;margin-bottom:38px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:#fff}
-.step{padding:30px 28px;border-right:1px solid var(--rule)}
-.step:last-child{border-right:0}
-.step b{display:block;font:700 40px/1 "Bricolage Grotesque",sans-serif;color:var(--hot);letter-spacing:-.05em;margin-bottom:12px}
-.step h3{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
-.step p{color:var(--muted);font-size:15.5px}
+section.s{padding:96px 0}
+h2{font-size:clamp(32px,4.6vw,58px);letter-spacing:-.035em;line-height:1;font-weight:800;max-width:17ch;text-wrap:balance}
+h2 mark{background:var(--sun);color:var(--ink);padding:0 .12em;border-radius:.14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sub{margin-top:16px;font-size:18px;max-width:50ch;color:#46413a}
+.head{margin-bottom:56px}
 
-.sample{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
-.shot{border-radius:16px;border:1px solid var(--rule);overflow:hidden;box-shadow:0 26px 50px -24px rgba(18,17,15,.35)}
-.shot img{display:block;width:100%}
-.sample h3{font-size:26px;letter-spacing:-.03em;margin-bottom:10px}
-.sample p{color:var(--muted);margin-bottom:18px}
-.link{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+/* live phones, each on its own coloured board */
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.sample{display:flex;flex-direction:column;align-items:center}
+.board{width:100%;border:var(--b);border-radius:26px;padding:34px 0 28px;display:flex;justify-content:center;box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.sample:nth-child(1) .board{background:var(--mint);transform:rotate(-1.2deg)}
+.sample:nth-child(2) .board{background:var(--sun);transform:rotate(1deg)}
+.sample:nth-child(3) .board{background:var(--sky);transform:rotate(-.8deg)}
+.sample:hover .board{transform:rotate(0) translateY(-6px);box-shadow:9px 11px 0 var(--ink)}
+.device{width:310px;border-radius:42px;background:var(--ink);padding:10px;max-width:100%}
+.view{width:290px;height:580px;border-radius:32px;overflow:hidden;background:#fff;position:relative;max-width:100%}
+.view iframe{position:absolute;left:0;top:0;width:390px;height:780px;border:0;transform:scale(.7436);transform-origin:0 0;background:#fff}
+.tag{margin-top:-18px;position:relative;z-index:2;background:var(--ink);color:var(--sun);font:800 15px "Bricolage Grotesque",sans-serif;padding:8px 18px;border-radius:10px;transform:rotate(-2deg);letter-spacing:.02em}
+.sample:nth-child(2) .tag{transform:rotate(2deg);background:var(--tomato);color:var(--ink);border:var(--b)}
+.cap{text-align:center;margin-top:14px}
+.cap p{font-size:14.5px;color:#46413a}
+.cap a{display:inline-block;margin-top:4px;font-weight:600;font-size:14.5px;text-underline-offset:4px}
+.hint{text-align:center;margin-top:36px;color:#46413a;font-size:14px}
 
-.inc{columns:2;column-gap:48px;list-style:none;font-size:17px}
-.inc li{padding:13px 0;border-bottom:1px solid var(--rule);break-inside:avoid}
-.inc li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--hot);border-radius:50%;margin-right:14px}
+/* before / after */
+.band{background:var(--soft);border-top:var(--b);border-bottom:var(--b)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{border:var(--b);border-radius:22px;padding:28px;background:#fff;position:relative}
+.panel.after{box-shadow:var(--shadow);background:#fff}
+.panel .lbl{position:absolute;top:-17px;left:22px;font:800 14px "Bricolage Grotesque",sans-serif;padding:5px 14px;border-radius:9px;border:var(--b);background:#fff;letter-spacing:.03em;transform:rotate(-2deg)}
+.panel.after .lbl{background:var(--sun)}
+.res{border:2px solid var(--ink);border-radius:16px;padding:18px 20px;margin-top:10px}
+.res small{font-size:12px;color:#5d594f}
+.res strong{display:block;font:700 19px "DM Sans",sans-serif;color:#1a3fa8;margin:2px 0}
+.res .meta{font-size:13px;color:#46413a}
+.res .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;border:2px solid var(--ink);background:#fff}
+.pill.on{background:var(--ink);color:var(--sun)}
+.pill.off{opacity:.4;border-style:dashed}
+.panel p{margin-top:18px;font-size:16px}
 
-.price{border-top:1px solid var(--ink)}
-.p-row{display:grid;grid-template-columns:1.2fr 2fr auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--rule)}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{border:var(--b);border-radius:22px;padding:30px 28px 32px;box-shadow:var(--shadow);transition:transform .3s var(--ease)}
+.step:hover{transform:translateY(-5px) rotate(-.6deg)}
+.step:nth-child(1){background:var(--sun)}.step:nth-child(2){background:var(--mint)}.step:nth-child(3){background:var(--sky)}
+.step b{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;font:800 24px "Bricolage Grotesque",sans-serif;margin-bottom:18px}
+.step h3{font-size:24px;letter-spacing:-.025em;margin-bottom:8px;line-height:1.1}
+.step p{font-size:16px}
+
+/* included + pricing */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.inc{list-style:none}
+.inc li{display:flex;gap:14px;padding:15px 0;border-bottom:2px dashed #cfc9b6;font-size:17.5px;font-weight:500}
+.inc svg{width:22px;height:22px;color:var(--tomato);flex:none;margin-top:3px}
+.ticket{border:var(--b);border-radius:22px;background:var(--sun);box-shadow:var(--shadow);overflow:hidden}
+.p-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 26px;border-bottom:var(--b)}
+.p-row:last-of-type{border-bottom:0}
 .p-row h3{font-size:22px;letter-spacing:-.02em}
-.p-row p{color:var(--muted)}
-.p-row .amt{font:800 26px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;white-space:nowrap}
-.note{margin-top:18px;font-size:14px;color:var(--muted)}
+.p-row p{font-size:14px;color:#2b2620}
+.p-row .amt{font:800 26px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;white-space:nowrap;background:var(--ink);color:var(--sun);padding:4px 12px;border-radius:10px;transform:rotate(-2deg)}
+.note{margin-top:18px;font-size:14px;color:#46413a}
 
-details{border-bottom:1px solid var(--rule);padding:20px 0}
-summary{cursor:pointer;font:700 20px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:20px}
+details{border:var(--b);border-radius:16px;padding:0 22px;background:#fff;margin-bottom:14px;transition:box-shadow .2s}
+details[open]{box-shadow:var(--shadow);background:var(--soft)}
+summary{cursor:pointer;font:700 20px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-weight:500;color:var(--hot);font-size:26px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{margin-top:10px;color:var(--muted);max-width:62ch}
+summary::after{content:"+";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--sun);font-size:22px;line-height:1;flex:none;transition:transform .25s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;max-width:62ch}
+.faq{max-width:800px}
 
-.cta{background:var(--ink);color:#fff;border-top:0}
-.cta h2{color:#fff;max-width:16ch}
-.cta p{color:#c9c5b8;font-size:18px;margin-bottom:26px;max-width:46ch}
-footer{background:var(--ink);color:#9d998c;font-size:13px;padding:0 0 34px}
-footer .wrap{border-top:1px solid #34322d;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.cta{background:var(--sun);border-top:var(--b);padding:104px 0;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(21,18,15,.13) 1.4px,transparent 1.6px);background-size:22px 22px;pointer-events:none}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(40px,7vw,96px);max-width:12ch}
+.cta p{font-size:19px;margin:20px 0 32px;max-width:40ch;font-weight:500}
+.cta .or{margin-top:20px;font-size:15px}
+footer{background:var(--ink);color:#bdb7a8;font-size:13px;padding:22px 0 30px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;transform:translateY(130%);transition:transform .4s var(--ease)}
+.bar.show{transform:none}
+.bar .btn{width:100%;padding:16px}
 
 @media(prefers-reduced-motion:no-preference){
-  .hero h1,.hero .lead,.maker{animation:rise .8s var(--ease) both}
+  .hero h1,.hero .lead,.maker{animation:rise .9s var(--ease) both}
   .hero .lead{animation-delay:.07s}.maker{animation-delay:.14s}
-  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .samples .rv:nth-child(2){transition-delay:.1s}.samples .rv:nth-child(3){transition-delay:.2s}
+}
+@media(prefers-reduced-motion:reduce){.ticker .run,.badge svg{animation:none}h1 .u path{animation:none;stroke-dashoffset:0}}
+
+@media(max-width:1040px){
+  .samples{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding:10px 28px 34px;margin:0 -28px;scrollbar-width:none}
+  .samples::-webkit-scrollbar{display:none}
+  .sample{flex:none;width:360px;scroll-snap-align:center}
 }
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;gap:34px;padding-top:44px;padding-bottom:60px}
-  .stage{min-height:0}
-  .search{left:-14px}
-  .steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--rule)}.step:last-child{border-bottom:0}
-  .sample{grid-template-columns:1fr;gap:26px}
-  .inc{columns:1}
-  .p-row{grid-template-columns:1fr auto;gap:6px 18px}.p-row p{grid-column:1/-1;order:3}
-  .top .btn{display:none}
+  .wrap{padding-left:20px;padding-right:20px}
+  .hero{grid-template-columns:1fr;gap:34px;padding-top:36px;padding-bottom:56px}
+  .stage{min-height:0;margin-top:14px}.search{left:-14px}.badge{right:0;top:-24px;width:112px;height:112px}
+  .top nav{display:none}
+  .trust ul{grid-template-columns:1fr 1fr}.trust li{border-bottom:1px solid #3a352e;padding:16px 14px;font-size:14px}
+  .trust li:nth-child(2n){border-right:0}.trust li:nth-last-child(-n+2){border-bottom:0}
+  section.s{padding:68px 0}.head{margin-bottom:38px}
+  .samples{padding-left:20px;padding-right:20px;margin:0 -20px}.sample{width:330px}
+  .ba,.two{grid-template-columns:1fr;gap:34px}
+  .steps{grid-template-columns:1fr}
+  .cta{padding:76px 0 120px}
+  .bar{display:block}
 }
+@media(max-width:400px){.sample{width:300px}.device{transform:scale(.92);transform-origin:top center}.board{padding-bottom:6px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5c-1.5-3.8-5.5-3.2-4.6-1 .6 1.4 3 1 4.6 1zm0 0c1.5-3.8 5.5-3.2 4.6-1-.6 1.4-3 1-4.6 1z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.6 7.4 7.9.2-6.3 4.8 2.3 7.6L12 16.9 5.5 21.5l2.3-7.6L1.5 9.1l7.9-.2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.2 14.8l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 0 1 12 4zm-3 3.7c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.5-.6-.5z"/></symbol>
+</svg>
+
 <header><div class="wrap top">
-  <a class="logo" href="#top">Yash Ladlapure<i></i></a>
-  <a class="btn hot" href="https://wa.me/918180033454?text=Hi%20Yash%2C%20I%27d%20like%20a%20free%20draft%20homepage%20for%20my%20business." data-wa>Get my free draft</a>
+  <a class="logo" href="#top"><span>Y</span>Yash Ladlapure</a>
+  <nav aria-label="Sections"><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <a class="btn sun" href="https://wa.me/918180033454?text=Hi%20Yash%2C%20I%27d%20like%20a%20free%20draft%20homepage%20for%20my%20business." data-wa><svg><use href="#i-wa"/></svg>Get my free draft</a>
 </div></header>
 
+<div class="ticker" aria-hidden="true"><div class="run">
+  <span>Clinics<svg><use href="#i-star"/></svg>Salons<svg><use href="#i-star"/></svg>Coaching classes<svg><use href="#i-star"/></svg>Gyms<svg><use href="#i-star"/></svg>Cafés<svg><use href="#i-star"/></svg>Restaurants<svg><use href="#i-star"/></svg>Shops<svg><use href="#i-star"/></svg></span>
+  <span>Clinics<svg><use href="#i-star"/></svg>Salons<svg><use href="#i-star"/></svg>Coaching classes<svg><use href="#i-star"/></svg>Gyms<svg><use href="#i-star"/></svg>Cafés<svg><use href="#i-star"/></svg>Restaurants<svg><use href="#i-star"/></svg>Shops<svg><use href="#i-star"/></svg></span>
+  <span>Clinics<svg><use href="#i-star"/></svg>Salons<svg><use href="#i-star"/></svg>Coaching classes<svg><use href="#i-star"/></svg>Gyms<svg><use href="#i-star"/></svg>Cafés<svg><use href="#i-star"/></svg>Restaurants<svg><use href="#i-star"/></svg>Shops<svg><use href="#i-star"/></svg></span>
+  <span>Clinics<svg><use href="#i-star"/></svg>Salons<svg><use href="#i-star"/></svg>Coaching classes<svg><use href="#i-star"/></svg>Gyms<svg><use href="#i-star"/></svg>Cafés<svg><use href="#i-star"/></svg>Restaurants<svg><use href="#i-star"/></svg>Shops<svg><use href="#i-star"/></svg></span>
+</div></div>
+
 <main id="top">
-<div class="wrap hero">
+<div class="hero-bg"><div class="wrap hero">
   <div>
-    <h1>Be the business people <em>find</em> on Google.</h1>
-    <p class="lead">I build simple, fast websites for clinics, salons, classes, gyms and cafés in Pune. You get a free draft homepage first, and you pay only if you like it.</p>
+    <h1>Be the business people <span class="u">find<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 12 C 40 3, 70 17, 105 9 S 170 4, 197 11"/></svg></span> on Google.</h1>
+    <p class="lead">I build fast, friendly websites for the clinics, salons, classes, gyms and cafés of Pune. You get a free draft homepage first, and you pay only if you like it.</p>
 
     <form class="maker" id="maker" autocomplete="off">
       <label for="biz">Type your business name and watch the preview update</label>
-      <input type="text" id="biz" maxlength="30" value="Sunrise Dental" aria-describedby="hint">
+      <input type="text" id="biz" maxlength="30" value="Sunrise Dental">
       <div class="row" id="types" role="group" aria-label="Business type"></div>
       <div class="swatches" id="swatches" role="group" aria-label="Colour"><span>Colour</span></div>
-      <a class="btn hot" id="go" href="#">Build this for me, free draft</a>
-      <p class="tiny" id="hint">This is a live preview with example details. Your real site uses your own services, prices, photos and timings.</p>
+      <a class="btn" id="go" href="#"><svg><use href="#i-wa"/></svg>Build this for me, free draft</a>
+      <p class="tiny">A live preview with example details. Your real site carries your own services, prices, photos and timings.</p>
     </form>
   </div>
 
-  <div class="stage" aria-live="polite">
-    <div class="glow" id="glow"></div>
-    <div class="phone">
-      <div class="screen">
-        <div class="s-bar" id="s-name">Sunrise Dental</div>
-        <div class="s-hero" id="s-hero">
-          <div class="s-title" id="s-tag">Gentle care for the whole family</div>
-          <p id="s-sub">Pune</p>
-          <span class="s-btn" id="s-cta">Book a visit</span>
+  <div class="stage" id="stage">
+    <div class="badge" aria-hidden="true">
+      <div class="disc"></div>
+      <svg viewBox="0 0 132 132"><defs><path id="circ" d="M66 66 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0"/></defs><text><textPath href="#circ" startOffset="0">Free draft first · Pay if you like it ·</textPath></text></svg>
+      <b>FREE</b>
+    </div>
+    <div class="tilt" id="tilt">
+      <div class="phone">
+        <div class="screen">
+          <div class="s-bar" id="s-name">Sunrise Dental</div>
+          <div class="s-hero" id="s-hero">
+            <div class="s-title" id="s-tag">Gentle care for the whole family</div>
+            <p id="s-sub">Pune</p>
+            <span class="s-btn" id="s-cta">Book a visit</span>
+          </div>
+          <div class="s-list" id="s-list"></div>
+          <div class="s-hours" id="s-hours">Open today</div>
+          <div class="s-wa" id="s-wa">Chat on WhatsApp</div>
         </div>
-        <div class="s-list" id="s-list"></div>
-        <div class="s-hours" id="s-hours">Open today</div>
-        <div class="s-wa" id="s-wa">Chat on WhatsApp</div>
       </div>
     </div>
     <div class="search" aria-hidden="true">
@@ -179,116 +298,145 @@ footer .wrap{border-top:1px solid #34322d;padding-top:22px;display:flex;justify-
       <span class="site" id="g-site">Website</span>
     </div>
   </div>
-</div>
+</div></div>
 
-<section>
-  <div class="wrap">
-    <h2>From message to live site in about a week.</h2>
-    <div class="steps">
-      <div class="step"><b>1</b><h3>You send the basics</h3><p>Your business name, what you offer, your timings and a few photos. A WhatsApp message is enough.</p></div>
-      <div class="step"><b>2</b><h3>I build a free draft</h3><p>A real homepage with your details, usually the same day. Look at it on your phone and tell me what to change.</p></div>
-      <div class="step"><b>3</b><h3>You like it, it goes live</h3><p>You pay only then. I connect your Google Maps listing and your WhatsApp button, and show you how to ask for edits.</p></div>
+<div class="trust"><div class="wrap"><ul>
+  <li><svg><use href="#i-gift"/></svg>Free draft first</li>
+  <li><svg><use href="#i-check"/></svg>Pay only if you like it</li>
+  <li><svg><use href="#i-clock"/></svg>Live in about a week</li>
+  <li><svg><use href="#i-pin"/></svg>Based in Pune</li>
+</ul></div></div>
+
+<section class="s" id="samples"><div class="wrap">
+  <div class="head rv">
+    <h2>See the quality <mark>before</mark> you decide.</h2>
+    <p class="sub">Three sample sites, each made for a different kind of business. They are live, so scroll inside any phone like a real visitor would.</p>
+  </div>
+  <div class="samples">
+    <div class="sample rv">
+      <div class="board"><div class="device"><div class="view"><iframe src="clinic.html" title="Sample clinic website" loading="lazy"></iframe></div></div></div>
+      <div class="tag">Clinic</div>
+      <div class="cap"><p>Services, prices, doctors and booking</p><a href="clinic.html">Open full page</a></div>
+    </div>
+    <div class="sample rv">
+      <div class="board"><div class="device"><div class="view"><iframe src="salon.html" title="Sample salon website" loading="lazy"></iframe></div></div></div>
+      <div class="tag">Salon</div>
+      <div class="cap"><p>Menu, gallery and slot booking</p><a href="salon.html">Open full page</a></div>
+    </div>
+    <div class="sample rv">
+      <div class="board"><div class="device"><div class="view"><iframe src="classes.html" title="Sample coaching classes website" loading="lazy"></iframe></div></div></div>
+      <div class="tag">Coaching classes</div>
+      <div class="cap"><p>Batches, fees and enquiries</p><a href="classes.html">Open full page</a></div>
     </div>
   </div>
-</section>
+  <p class="hint">All names, prices and details in the samples are placeholders. Yours carry your own.</p>
+</div></section>
 
-<section>
-  <div class="wrap sample">
-    <div class="shot"><img src="clinic-shot.png" alt="Sample clinic website on a desktop screen" width="1280" height="820"></div>
-    <div>
-      <h3>A sample, so you can judge the quality first.</h3>
-      <p>Services with prices, opening hours, doctors and a booking form that works on a phone. The details are placeholders, and yours would carry your own name and photos.</p>
-      <a class="link" href="clinic.html">Open the sample site</a>
+<section class="s band"><div class="wrap">
+  <div class="head rv"><h2>What a customer sees on <mark>Google</mark>.</h2><p class="sub">People search, compare and choose within seconds. A website gives them a reason to pick you.</p></div>
+  <div class="ba rv">
+    <div class="panel"><span class="lbl">Without a website</span>
+      <div class="res"><small>Google search · near you</small><strong>Sunrise Dental</strong><span class="meta">Pune · Dental clinic · ★ 4.9</span>
+        <div class="actions"><span class="pill off">Website</span><span class="pill">Directions</span><span class="pill">Call</span></div></div>
+      <p>No services, no prices, no way to book. The customer scrolls on to the next result.</p>
+    </div>
+    <div class="panel after"><span class="lbl">With your website</span>
+      <div class="res"><small>Google search · near you</small><strong>Sunrise Dental</strong><span class="meta">Pune · Dental clinic · ★ 4.9</span>
+        <div class="actions"><span class="pill on">Website</span><span class="pill">Directions</span><span class="pill">Call</span></div></div>
+      <p>They see your services and prices, check your hours and message you on WhatsApp in one tap.</p>
     </div>
   </div>
-</section>
+</div></section>
 
-<section>
-  <div class="wrap">
-    <h2>What every site includes.</h2>
+<section class="s" id="how"><div class="wrap">
+  <div class="head rv"><h2>From message to live site in <mark>about a week</mark>.</h2></div>
+  <div class="steps rv">
+    <div class="step"><b>1</b><h3>You send the basics</h3><p>Your business name, what you offer, your timings and a few photos. A WhatsApp message is enough.</p></div>
+    <div class="step"><b>2</b><h3>I build a free draft</h3><p>A real homepage with your details, usually the same day. Look at it on your phone and tell me what to change.</p></div>
+    <div class="step"><b>3</b><h3>You like it, it goes live</h3><p>You pay only then. I connect your Google Maps listing and your WhatsApp button, and show you how to ask for edits.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="pricing" style="padding-top:0"><div class="wrap two">
+  <div class="rv">
+    <div class="head" style="margin-bottom:26px"><h2>What every site <mark>includes</mark>.</h2></div>
     <ul class="inc">
-      <li>Works well on phones, where most people look</li>
-      <li>A WhatsApp button for bookings and enquiries</li>
-      <li>Your services and prices, clearly listed</li>
-      <li>Opening hours and a Google Maps location</li>
-      <li>Your photos, shown properly</li>
-      <li>Your Google listing linked to the site</li>
-      <li>Fast loading, with no heavy extras</li>
-      <li>Small edits after launch, on request</li>
+      <li><svg><use href="#i-check"/></svg>Designed for phones first, where most people look</li>
+      <li><svg><use href="#i-check"/></svg>A WhatsApp button for bookings and enquiries</li>
+      <li><svg><use href="#i-check"/></svg>Your services and prices, clearly listed</li>
+      <li><svg><use href="#i-check"/></svg>Opening hours and a Google Maps location</li>
+      <li><svg><use href="#i-check"/></svg>Your photos, shown properly</li>
+      <li><svg><use href="#i-check"/></svg>Fast loading, with no heavy extras</li>
     </ul>
   </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Simple prices, agreed before I start.</h2>
-    <div class="price">
-      <div class="p-row"><h3>One-page site</h3><p>Everything a customer needs on one clean page.</p><span class="amt">from ₹6,000</span></div>
-      <div class="p-row"><h3>Five-page site</h3><p>Home, services, about, gallery and contact.</p><span class="amt">from ₹12,000</span></div>
-      <div class="p-row"><h3>Monthly upkeep</h3><p>Small edits and changes to prices or photos.</p><span class="amt">₹500 / month</span></div>
+  <div class="rv">
+    <div class="head" style="margin-bottom:26px"><h2>Simple prices, <mark>agreed first</mark>.</h2></div>
+    <div class="ticket">
+      <div class="p-row"><div><h3>One-page site</h3><p>Everything a customer needs on one page</p></div><span class="amt">from ₹6,000</span></div>
+      <div class="p-row"><div><h3>Five-page site</h3><p>Home, services, about, gallery, contact</p></div><span class="amt">from ₹12,000</span></div>
+      <div class="p-row"><div><h3>Monthly upkeep</h3><p>Small edits to prices, hours and photos</p></div><span class="amt">₹500 / mo</span></div>
     </div>
-    <p class="note">These are starting prices. I confirm the final price in writing before work begins, and the first draft is free.</p>
+    <p class="note">Starting prices. I confirm the final price in writing before work begins, and the first draft is free.</p>
   </div>
-</section>
+</div></section>
 
-<section>
-  <div class="wrap">
-    <h2>Questions people ask.</h2>
+<section class="s" id="faq" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><h2>Questions people ask.</h2></div>
+  <div class="faq rv">
     <details><summary>Is the draft really free?</summary><p>Yes. I build a draft homepage with your details first. If you don't like it, you owe nothing.</p></details>
     <details><summary>Do I need to know anything technical?</summary><p>No. You send your details on WhatsApp and I handle the rest, including the Google Maps and WhatsApp setup.</p></details>
     <details><summary>Can I change things later?</summary><p>Yes. Send me the change on WhatsApp. Small edits are covered by the monthly upkeep.</p></details>
     <details><summary>Who owns the site?</summary><p>You do. The content, the photos and the business name are yours.</p></details>
   </div>
-</section>
+</div></section>
 
-<section class="cta">
-  <div class="wrap">
-    <h2>Send me your business name on WhatsApp.</h2>
-    <p>I'll reply with a free draft homepage for your business.</p>
-    <a class="btn hot" href="https://wa.me/918180033454?text=Hi%20Yash%2C%20I%27d%20like%20a%20free%20draft%20homepage%20for%20my%20business." data-wa>Message Yash on WhatsApp</a>
-  </div>
-</section>
+<section class="cta" id="contact"><div class="wrap">
+  <h2>Say hi on WhatsApp.</h2>
+  <p>Send me your business name and I'll reply with a free draft homepage.</p>
+  <a class="btn" href="https://wa.me/918180033454?text=Hi%20Yash%2C%20I%27d%20like%20a%20free%20draft%20homepage%20for%20my%20business." data-wa><svg><use href="#i-wa"/></svg>Message Yash on WhatsApp</a>
+  <p class="or">Or call +91 81800 33454</p>
+</div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Yash Ladlapure · Pune</span><span>WhatsApp +91 81800 33454</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Yash Ladlapure · Pune</span><span>Websites for local businesses</span></div></footer>
+
+<div class="bar" id="bar"><a class="btn sun" href="https://wa.me/918180033454?text=Hi%20Yash%2C%20I%27d%20like%20a%20free%20draft%20homepage%20for%20my%20business." data-wa><svg><use href="#i-wa"/></svg>Get my free draft on WhatsApp</a></div>
 
 <script>
 (function(){
   var TYPES={
-    clinic:{label:'Clinic',kind:'Dental clinic',tag:'Gentle care for the whole family',cta:'Book a visit',hours:'Mon to Sat · 10 am – 8 pm',svc:[['Check-up and cleaning','from ₹500'],['Fillings and root canal','from ₹800'],['Braces and aligners','from ₹25,000']]},
-    salon:{label:'Salon',kind:'Hair and beauty salon',tag:'Cuts, colour and care, by appointment',cta:'Book a slot',hours:'Every day · 10 am – 9 pm',svc:[['Haircut and styling','from ₹300'],['Colour and highlights','from ₹1,500'],['Bridal and party makeup','on enquiry']]},
-    coaching:{label:'Classes',kind:'Coaching classes',tag:'Small batches. Clear results.',cta:'Enquire now',hours:'Mon to Sat · 4 pm – 9 pm',svc:[['11th and 12th batches','see fees'],['Weekly tests','included'],['Doubt-solving sessions','included']]},
-    gym:{label:'Gym',kind:'Gym and fitness',tag:'Train with a plan, not a guess',cta:'Join today',hours:'Every day · 5 am – 10 pm',svc:[['Strength and cardio','monthly'],['Personal training','on request'],['Diet guidance','included']]},
-    cafe:{label:'Café',kind:'Café and bakery',tag:'Fresh coffee, baked every morning',cta:'See the menu',hours:'Every day · 8 am – 11 pm',svc:[['Coffee and tea','from ₹80'],['Sandwiches and bakes','from ₹120'],['Weekend brunch','from ₹350']]}
+    clinic:{label:'Clinic',kind:'Dental clinic',tag:'Gentle care for the whole family',cta:'Book a visit',hours:'Mon to Sat · 10 am – 8 pm',color:'#0f766e',name:'Sunrise Dental',svc:[['Check-up and cleaning','from ₹500'],['Fillings and root canal','from ₹800'],['Braces and aligners','from ₹25,000']]},
+    salon:{label:'Salon',kind:'Hair and beauty salon',tag:'Cuts, colour and care, by appointment',cta:'Book a slot',hours:'Every day · 10 am – 9 pm',color:'#92400e',name:'Glow Studio',svc:[['Haircut and styling','from ₹300'],['Colour and highlights','from ₹1,500'],['Bridal and party makeup','on enquiry']]},
+    coaching:{label:'Classes',kind:'Coaching classes',tag:'Small batches. Clear results.',cta:'Enquire now',hours:'Mon to Sat · 4 pm – 9 pm',color:'#1d4ed8',name:'Aarambh Classes',svc:[['11th and 12th batches','see fees'],['Weekly tests','included'],['Doubt-solving sessions','included']]},
+    gym:{label:'Gym',kind:'Gym and fitness',tag:'Train with a plan, not a guess',cta:'Join today',hours:'Every day · 5 am – 10 pm',color:'#c2371f',name:'Ironworks Fitness',svc:[['Strength and cardio','monthly'],['Personal training','on request'],['Diet guidance','included']]},
+    cafe:{label:'Café',kind:'Café and restaurant',tag:'Fresh food, made every day',cta:'See the menu',hours:'Every day · 11 am – 11 pm',color:'#15120f',name:'Brew & Crumb',svc:[['Coffee and tea','from ₹80'],['Sandwiches and bakes','from ₹120'],['Weekend brunch','from ₹350']]}
   };
-  var COLORS=['#0f766e','#c2371f','#1d4ed8','#92400e','#12110f'];
-  var state={name:'Sunrise Dental',type:'clinic',color:COLORS[0]};
-
+  var COLORS=['#0f766e','#c2371f','#1d4ed8','#92400e','#15120f'];
+  var DEFAULTS=Object.keys(TYPES).map(function(k){return TYPES[k].name});
+  var state={name:TYPES.clinic.name,type:'clinic',color:TYPES.clinic.color};
   var $=function(id){return document.getElementById(id)};
   var typesEl=$('types'),swEl=$('swatches'),input=$('biz');
+  var auto=true,timer=null;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   Object.keys(TYPES).forEach(function(k){
     var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=TYPES[k].label;b.dataset.k=k;
-    b.setAttribute('aria-pressed',k===state.type);
-    b.addEventListener('click',function(){state.type=k;
-      var defaults={clinic:'Sunrise Dental',salon:'Glow Studio',coaching:'Aarambh Classes',gym:'Ironworks Fitness',cafe:'Brew & Crumb'};
-      if(Object.keys(defaults).some(function(d){return defaults[d]===input.value})){input.value=defaults[k];state.name=input.value}
+    b.addEventListener('click',function(){stopAuto();state.type=k;state.color=TYPES[k].color;
+      if(DEFAULTS.indexOf(input.value)>-1){input.value=TYPES[k].name;state.name=input.value}
       render(true)});
     typesEl.appendChild(b)});
-
   COLORS.forEach(function(c){
     var b=document.createElement('button');b.type='button';b.className='sw';b.style.background=c;b.dataset.c=c;b.setAttribute('aria-label','Colour '+c);
-    b.setAttribute('aria-pressed',c===state.color);
-    b.addEventListener('click',function(){state.color=c;render(false)});swEl.appendChild(b)});
-
-  input.addEventListener('input',function(){state.name=input.value.trim()||'Your business';render(false)});
+    b.addEventListener('click',function(){stopAuto();state.color=c;render(false)});swEl.appendChild(b)});
+  input.addEventListener('focus',stopAuto);
+  input.addEventListener('input',function(){stopAuto();state.name=input.value.trim()||'Your business';render(false)});
 
   function render(animate){
     var t=TYPES[state.type];
     document.documentElement.style.setProperty('--site',state.color);
     $('s-name').textContent=state.name;$('g-name').textContent=state.name;
     $('s-tag').textContent=t.tag;$('s-sub').textContent='Pune · '+t.kind;$('s-cta').textContent=t.cta;
-    $('s-hours').textContent=t.hours;$('s-wa').textContent='Chat on WhatsApp';
+    $('s-hours').textContent=t.hours;
     $('g-meta').textContent='Pune · '+t.kind+' · ★ 4.9';
     var list=$('s-list');list.textContent='';
     t.svc.forEach(function(s){var d=document.createElement('div');var a=document.createElement('span');a.textContent=s[0];var b=document.createElement('b');b.textContent=s[1];d.appendChild(a);d.appendChild(b);list.appendChild(d)});
@@ -298,7 +446,41 @@ footer .wrap{border-top:1px solid #34322d;padding-top:22px;display:flex;justify-
     $('go').href='https://wa.me/918180033454?text='+encodeURIComponent(msg);
     if(animate){['s-hero','s-list'].forEach(function(id){var e=$(id);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')})}
   }
+
+  /* the preview types real business names by itself until the visitor touches it */
+  var order=['salon','coaching','gym','cafe','clinic'],oi=0;
+  function stopAuto(){auto=false;clearTimeout(timer)}
+  function typeInto(k,done){
+    var t=TYPES[k],i=0;state.type=k;state.color=t.color;input.value='';state.name=' ';render(true);
+    (function step(){
+      if(!auto)return;
+      i++;input.value=t.name.slice(0,i);state.name=input.value;render(false);
+      if(i<t.name.length)timer=setTimeout(step,70);else timer=setTimeout(done,2600);
+    })();
+  }
+  function loop(){if(!auto)return;var k=order[oi%order.length];oi++;typeInto(k,loop)}
   render(false);
+  if(!reduce){timer=setTimeout(loop,3200)}else{auto=false}
+
+  /* the phone follows the pointer a little, on devices that have one */
+  var tilt=$('tilt'),stage=$('stage');
+  tilt.style.transform='rotate(1.6deg)';
+  if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg) rotate(1.6deg)'});
+    stage.addEventListener('pointerleave',function(){tilt.style.transform='rotate(1.6deg)'});
+  }
+
+  /* sections slide in as they arrive */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+    rv.forEach(function(e){io.observe(e)});
+  }else{rv.forEach(function(e){e.classList.add('in')})}
+
+  /* one persistent call to action on phones, once the hero has scrolled by */
+  var bar=$('bar'),hero=document.querySelector('.hero-bg');
+  function onScroll(){bar.classList.toggle('show',hero.getBoundingClientRect().bottom<80)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
 </script>
 </body>
