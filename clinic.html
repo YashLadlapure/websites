@@ -2,127 +2,358 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sample Site: Smile Care Dental Clinic, Pune</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ee">
+<title>Sample Site: Smile Care Dental Clinic</title>
+<meta name="description" content="Sample website design for a dental clinic: treatments with prices, doctors, first-visit steps, FAQs, online booking and map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16302b;--muted:#5b6f6a;--bg:#fbf8f2;--card:#fff;--teal:#0f766e;--teal-d:#0b5a54;--sand:#efe7d8;--line:#e3dccd}
+:root{
+  --bg:#f5f3ee;--paper:#fff;--ink:#0f2329;--ink2:#41565c;--line:#dde3e0;
+  --teal:#0d6b73;--teal-d:#0a545b;--mist:#e4efed;--deep:#0c2a31;
+  --r:18px;--ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;accent-color:var(--teal);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+::selection{background:var(--teal);color:#fff}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.banner{background:var(--ink);color:#e8f1ee;font-size:13px;text-align:center;padding:8px 12px}
-header{position:sticky;top:0;background:rgba(251,248,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:Fraunces,serif;font-weight:700;font-size:21px;text-decoration:none}
-.logo span{color:var(--teal)}
-nav a{margin-left:22px;text-decoration:none;font-size:15px;color:var(--muted)}
-nav a:hover{color:var(--teal)}
-.btn{display:inline-block;background:var(--teal);color:#fff;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(38px,8.4vw,68px);line-height:1.02}
+h2{font-size:clamp(30px,5.4vw,44px);line-height:1.08}
+h3{font-size:22px;line-height:1.2}
+p{text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+
+/* sample strip */
+.strip{background:var(--deep);color:#cfe0de;font-size:12.5px;text-align:center;padding:8px 14px}
+.strip a{color:#fff;margin-left:8px}
+
+/* header: glass because content scrolls under it */
+header{position:sticky;top:0;z-index:20;background:rgba(245,243,238,.72);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid rgba(15,35,41,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Newsreader,serif;font-weight:600;font-size:22px}
+.logo svg{width:26px;height:26px;color:var(--teal)}
+.links{display:none;gap:28px;font-size:14.5px;font-weight:500;color:var(--ink2)}
+.links a{text-decoration:none}
+.links a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--teal);color:#fff;font:600 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
 .btn:hover{background:var(--teal-d)}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:10px}
-.btn.ghost:hover{background:var(--ink);color:#fff}
-.hero{padding:72px 20px 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-h1{font-family:Fraunces,serif;font-size:clamp(34px,5vw,54px);line-height:1.1;margin-bottom:18px}
-.hero p{color:var(--muted);font-size:18px;max-width:520px;margin-bottom:28px}
-.panel{background:var(--sand);border-radius:20px;padding:28px}
-.panel h3{font-family:Fraunces,serif;font-size:20px;margin-bottom:14px}
-.panel li{list-style:none;display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #cfc5ae;font-size:15px}
-.panel li:last-child{border:0}
-section{padding:56px 0}
-h2{font-family:Fraunces,serif;font-size:32px;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card h3{font-size:18px;margin-bottom:6px}
-.card p{color:var(--muted);font-size:15px}
-.card b{display:block;margin-top:12px;color:var(--teal)}
-.why{background:var(--ink);color:#e8f1ee}
-.why h2{color:#fff}
-.why .grid .card{background:#1f3f39;border-color:#2c524b}
-.why .card p{color:#b6cdc7}
-.team{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.person{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.av{width:56px;height:56px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:600;font-size:20px;flex:none}
-form{display:grid;gap:12px;max-width:520px}
-input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
-#ok{display:none;color:var(--teal);font-weight:600}
-footer{padding:28px 0 90px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-.wa{position:fixed;right:18px;bottom:18px;background:#15703a;color:#fff;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-@media(max-width:760px){.hero,.grid,.team{grid-template-columns:1fr}nav a{display:none}.hero{padding-top:40px}}
+.btn:active{transform:scale(.98)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(15,35,41,.28)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{display:grid;gap:34px;padding:34px 0 54px}
+.hero-copy .lead{font-size:18px;color:var(--ink2);max-width:46ch;margin:20px 0 28px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 66%;border-radius:26px}
+.slot{position:absolute;left:14px;right:14px;bottom:-26px;display:flex;align-items:center;gap:14px;padding:14px 14px 14px 16px;border-radius:20px;background:rgba(255,255,255,.64);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 14px 36px -12px rgba(0,0,0,.16)}
+.slot .ic{width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.slot .ic svg{width:20px;height:20px}
+.slot small{display:block;color:var(--ink2);font-size:12.5px}
+.slot strong{font-size:15px}
+.slot .btn{margin-left:auto}
+.hero-copy>*{animation:rise .9s var(--ease) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* reassurance row */
+.facts{display:grid;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
+.facts div{display:flex;gap:12px;align-items:flex-start;padding:16px 2px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+.facts div:last-child{border:0}
+.facts svg{width:20px;height:20px;color:var(--teal);flex:none;margin-top:2px}
+.facts b{color:var(--ink);font-weight:600}
+
+section{padding:64px 0}
+.head{max-width:560px;margin-bottom:30px}
+.head p{color:var(--ink2);margin-top:10px}
+
+/* treatments: a price list, not a card grid */
+.tx{border-top:1px solid var(--ink)}
+.tx a{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:20px 2px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s}
+.tx a:hover{background:rgba(13,107,115,.05)}
+.tx h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:17px;font-weight:600;letter-spacing:0}
+.tx p{grid-column:1;color:var(--ink2);font-size:14.5px;max-width:52ch}
+.tx .pr{grid-column:2;grid-row:1/3;align-self:center;text-align:right;font-weight:600;white-space:nowrap}
+.tx .pr small{display:block;font-weight:400;color:var(--ink2);font-size:12px}
+.note{margin-top:14px;color:var(--ink2);font-size:13.5px}
+
+/* split blocks with photos */
+.split{display:grid;gap:28px;align-items:center}
+.split img{width:100%;border-radius:24px;aspect-ratio:4/3;object-fit:cover}
+.steps{list-style:none;margin-top:26px;display:grid;gap:22px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.steps li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:#fff;color:var(--teal-d);font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps b{display:block;font-size:16px}
+.steps span{color:var(--ink2);font-size:14.5px}
+.tint{background:var(--mist)}
+
+/* doctors */
+.docs{display:grid;gap:14px}
+.doc{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:center;padding:20px;background:var(--paper);border-radius:var(--r);border:1px solid var(--line)}
+.mono{width:72px;height:72px;border-radius:50%;background:var(--deep);color:#e9f3f1;display:grid;place-items:center;font:600 26px Newsreader,serif}
+.doc b{font-size:17px;display:block}
+.doc span{color:var(--ink2);font-size:14.5px;display:block}
+.doc em{font-style:normal;font-size:13px;color:var(--teal-d);font-weight:600}
+
+/* reviews */
+.revs{display:grid;gap:22px}
+.rev{padding:4px 0 4px 0}
+.rev blockquote{font-family:Newsreader,serif;font-size:22px;line-height:1.35;font-weight:500}
+.rev cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--ink2)}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 2px;font-weight:600;font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:18px;height:18px;flex:none;background:linear-gradient(var(--ink),var(--ink)) center/100% 1.8px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.8px 100% no-repeat;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 2px 22px;color:var(--ink2);max-width:62ch;font-size:15px}
+
+/* booking */
+.book{background:var(--deep);color:#e6f0ee}
+.book h2{color:#fff}
+.book .head p{color:#a9c3c0}
+.bk{display:grid;gap:34px}
+form{display:grid;gap:18px}
+.lbl{font-size:13px;color:#a9c3c0;font-weight:600;margin-bottom:8px;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:block;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:500;line-height:1.25;text-align:center;min-width:64px}
+.chip input:checked+span{background:#fff;color:var(--deep);border-color:#fff}
+.chip input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.chip small{display:block;font-size:11.5px;opacity:.75}
+input[type=text],input[type=tel],select{font:inherit;width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff}
+input::placeholder{color:#8fadaa}
+select option{background:#0c2a31;color:#fff}
+.chip input{color:#fff}
+#ok{display:none;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14.5px}
+.visit h3{color:#fff;margin-bottom:12px;font-family:"Plus Jakarta Sans",sans-serif;font-size:16px;font-weight:600}
+.hours{display:grid;gap:0;margin-bottom:22px;font-size:15px}
+.hours div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.hours div.today{color:#fff;font-weight:600}
+#open{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:14px}
+#open::before{content:"";width:8px;height:8px;border-radius:50%;background:#7a8f8c}
+#open.on::before{background:#4ade80}
+.map{width:100%;height:210px;border:0;border-radius:18px;filter:saturate(.8)}
+.addr{margin:14px 0 0;font-size:14.5px;color:#a9c3c0}
+
+footer{padding:30px 0 20px;color:var(--ink2);font-size:13.5px}
+
+/* mobile action bar: glass over the page */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:8px;border-radius:22px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 34px -10px rgba(0,0,0,.18)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:15px;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink)}
+.bar a svg{width:18px;height:18px}
+.bar a.p{background:var(--teal);color:#fff}
+
+@media(min-width:820px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .links{display:flex}
+  .hero{grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 72px}
+  .hero-photo img{aspect-ratio:4/5;object-position:50% 70%}
+  .slot{left:-34px;right:auto;bottom:34px;max-width:360px}
+  .facts{grid-template-columns:repeat(3,1fr);gap:28px;border-bottom:0}
+  .facts div{border:0}
+  .split{grid-template-columns:1fr 1fr;gap:64px}
+  .split.rev-o .ph{order:2}
+  .docs{grid-template-columns:1fr 1fr}
+  .revs{grid-template-columns:repeat(3,1fr);gap:36px}
+  .bk{grid-template-columns:1.1fr .9fr;gap:72px}
+  section{padding:88px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="banner">Sample website design by Yash Ladlapure. Business name, doctors, prices and contact details are placeholders. <a href="index.html#samples" target="_top" style="text-decoration:underline;margin-left:8px">All samples</a></div>
+<div class="strip">Sample website design by Yash Ladlapure. Clinic name, doctors, prices and contact details are placeholders.<a href="index.html#samples">All samples</a></div>
+
 <header><div class="wrap nav">
-<a class="logo" href="#top">Smile<span>Care</span></a>
-<nav><a href="#services">Services</a><a href="#why">Why us</a><a href="#team">Doctors</a><a href="#book">Book</a></nav>
-<a class="btn" href="#book">Book a visit</a>
+  <a class="logo" href="#top" aria-label="Smile Care home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5c-2.3 0-4 1.8-4 4.4 0 2 .8 3.6 1.5 5.4.7 1.8.9 4.2 1.5 6.2.3 1 1.1 1 1.4 0 .5-1.7.8-3.4 1.6-3.4h1c.8 0 1.1 1.7 1.6 3.4.3 1 1.1 1 1.4 0 .6-2 .8-4.4 1.5-6.2.7-1.8 1.5-3.400 1.5-5.4 0-2.600-1.700-4.400-4-4.400-1.300 0-2 .6-3 .6s-1.700-.6-3-.6Z" transform="translate(0 .5) scale(.97)"/></svg>
+    Smile Care
+  </a>
+  <nav class="links" aria-label="Sections"><a href="#treatments">Treatments</a><a href="#visit-first">First visit</a><a href="#doctors">Doctors</a><a href="#faq">FAQ</a><a href="#book">Contact</a></nav>
+  <a class="btn sm" href="#book">Book a visit</a>
 </div></header>
 
 <main id="top">
-<div class="wrap hero">
-<div>
-<h1>Gentle dental care for the whole family</h1>
-<p>Check-ups, fillings, braces and root canals in Pune, with clear prices told before any treatment starts.</p>
-<a class="btn" href="#book">Book an appointment</a><a class="btn ghost" href="#services">See services</a>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>Dental care that is calm, clear and gentle.</h1>
+      <p class="lead">Check-ups, fillings, braces and root canals for the whole family. You always get a written price before treatment starts, and most appointments start on time.</p>
+      <div class="actions"><a class="btn" href="#book">Book an appointment</a><a class="btn line" href="#treatments">See treatments and prices</a></div>
+    </div>
+    <div class="hero-photo">
+      <img src="img/clinic-chair.jpg" width="1400" height="2100" alt="A bright, clean treatment room with a dental chair" fetchpriority="high">
+      <div class="slot" role="group" aria-label="Next available appointment">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.500 10h17"/></svg></div>
+        <div><small>Next free slot</small><strong id="nextslot" class="num">Today, 4:30 pm</strong></div>
+        <a class="btn sm" href="#book">Book</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span><b>Written estimate first.</b> No surprises at the counter.</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.500c0 4.300-3 7.600-7 9.500-4-1.900-7-5.200-7-9.500V6l7-3Z"/></svg><span><b>Sterilised instruments.</b> Sealed fresh for every patient.</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg><span><b>Open late and Sundays.</b> Evening slots for work schedules.</span></div>
+  </div>
 </div>
-<aside class="panel">
-<h2 style="font-size:20px">Clinic hours</h2>
-<ul>
-<li><span>Mon to Sat</span><span>10 am – 8 pm</span></li>
-<li><span>Sunday</span><span>10 am – 1 pm</span></li>
-<li><span>Emergency</span><span>Call any time</span></li>
-</ul>
-</aside>
-</div>
 
-<section id="services"><div class="wrap">
-<h2>What we treat</h2><p class="sub">Starting prices, so there are no surprises at the counter.</p>
-<div class="grid">
-<div class="card"><h3>Check-up and cleaning</h3><p>Full exam, scaling and polish, with advice on home care.</p><b>from ₹500</b></div>
-<div class="card"><h3>Fillings and root canal</h3><p>Pain-free treatment that saves the natural tooth.</p><b>from ₹800</b></div>
-<div class="card"><h3>Braces and aligners</h3><p>Straighter teeth for teens and adults, with a clear plan.</p><b>from ₹25,000</b></div>
-<div class="card"><h3>Teeth whitening</h3><p>A brighter smile in one sitting.</p><b>from ₹3,500</b></div>
-<div class="card"><h3>Kids' dentistry</h3><p>A friendly first visit and cavity prevention.</p><b>from ₹400</b></div>
-<div class="card"><h3>Dentures and implants</h3><p>Replace missing teeth so you can eat and smile again.</p><b>on consultation</b></div>
-</div></div></section>
+<section id="treatments"><div class="wrap">
+  <div class="head"><h2>Treatments and starting prices</h2><p>The price you see is where it starts. Your dentist confirms the exact amount after the exam.</p></div>
+  <div class="tx" id="tx"></div>
+  <p class="note">Prices are indicative starting prices and are confirmed in writing at your visit.</p>
+</div></section>
 
-<section id="why" class="why"><div class="wrap">
-<h2>Why patients return</h2><p class="sub" style="color:#b6cdc7">Three promises we keep.</p>
-<div class="grid">
-<div class="card"><h3>Price first</h3><p>You get a written estimate before we begin.</p></div>
-<div class="card"><h3>Sterile every time</h3><p>Instruments are sterilised and sealed for each patient.</p></div>
-<div class="card"><h3>Same-week slots</h3><p>Most check-ups can be booked within a few days.</p></div>
-</div></div></section>
+<section class="tint" id="visit-first"><div class="wrap split">
+  <div class="ph"><img src="img/clinic-care.jpg" width="1400" height="2100" alt="A dentist examining a patient" loading="lazy" style="aspect-ratio:4/5"></div>
+  <div>
+    <h2>What your first visit looks like</h2>
+    <p style="color:var(--ink2);margin-top:10px;max-width:48ch">Most people are nervous before a first visit. Here is exactly what happens, so there is nothing to guess.</p>
+    <ol class="steps">
+      <li><div><b>A calm check-up</b><span>About 30 minutes. We look, listen and take an X-ray only if it is needed.</span></div></li>
+      <li><div><b>A plan you can read</b><span>Every option explained in plain words, with a written price for each.</span></div></li>
+      <li><div><b>Treatment when you are ready</b><span>Many procedures can be done the same day. Nothing starts without your yes.</span></div></li>
+    </ol>
+  </div>
+</div></section>
 
-<section id="team"><div class="wrap">
-<h2>Meet the doctors</h2><p class="sub">Placeholder profiles, replaced with your real team.</p>
-<div class="team">
-<div class="person"><div class="av">A</div><div><b>Dr. A. Sharma</b><br><span style="color:var(--muted);font-size:14px">General dentist, 12 years</span></div></div>
-<div class="person"><div class="av">R</div><div><b>Dr. R. Kulkarni</b><br><span style="color:var(--muted);font-size:14px">Orthodontist, 9 years</span></div></div>
-</div></div></section>
+<section id="doctors"><div class="wrap">
+  <div class="head"><h2>The dentists</h2><p>Placeholder profiles. These are replaced with your real doctors, qualifications and photos.</p></div>
+  <div class="docs">
+    <div class="doc"><div class="mono">A</div><div><b>Dr. A. Sharma</b><span>General and family dentist</span><em>12 years of practice</em></div></div>
+    <div class="doc"><div class="mono">R</div><div><b>Dr. R. Kulkarni</b><span>Orthodontist, braces and aligners</span><em>9 years of practice</em></div></div>
+  </div>
+</div></section>
 
-<section id="book"><div class="wrap">
-<h2>Book an appointment</h2><p class="sub">Tell us what you need and we will call you back the same day.</p>
-<form id="f">
-<input required placeholder="Your name">
-<input required type="tel" placeholder="Phone number">
-<select><option>Check-up and cleaning</option><option>Fillings or root canal</option><option>Braces</option><option>Other</option></select>
-<textarea rows="3" placeholder="Anything we should know?"></textarea>
-<button class="btn" type="submit">Request a call back</button>
-<p id="ok">Thanks, this is a demo form, so nothing was sent.</p>
-</form>
+<section class="tint"><div class="wrap">
+  <div class="head"><h2>What patients say</h2><p>Sample wording. Real Google reviews are shown here once you approve them.</p></div>
+  <div class="revs">
+    <figure class="rev"><blockquote>“I was dreading my root canal. The doctor explained each step and I honestly felt nothing.”</blockquote><cite>Sample review, root canal</cite></figure>
+    <figure class="rev"><blockquote>“They quoted the price in writing before starting braces for my daughter. Very clear.”</blockquote><cite>Sample review, braces</cite></figure>
+    <figure class="rev"><blockquote>“Evening slot, no waiting, and the clinic is spotless. We go as a family now.”</blockquote><cite>Sample review, check-up</cite></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap split rev-o">
+  <div class="ph"><img src="img/clinic-exam.jpg" width="1400" height="933" alt="A dentist and assistant treating a patient in a bright clinic" loading="lazy"></div>
+  <div>
+    <h2>Questions people ask before booking</h2>
+    <div id="faq" style="margin-top:24px">
+      <details><summary>Will it hurt?</summary><p>We numb the area properly and go at your pace. Tell us at any point and we pause. Most patients are surprised by how comfortable it is.</p></details>
+      <details><summary>Can I get a price before I decide?</summary><p>Yes. After the exam you receive a written estimate for each option. You decide at home if you want to.</p></details>
+      <details><summary>Do you treat children?</summary><p>Yes. We keep a first visit short and friendly, and focus on cavity prevention.</p></details>
+      <details><summary>What if I have a dental emergency?</summary><p>Call or message us. Painful emergencies are seen the same day wherever possible.</p></details>
+      <details><summary>Which payments do you accept?</summary><p>Cards, UPI and cash. Insurance claims can be arranged for most major providers. This list is edited to match the real clinic.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="book" id="book"><div class="wrap bk">
+  <div>
+    <div class="head"><h2>Book your appointment</h2><p>Pick a day and time. We confirm by phone or WhatsApp within the hour.</p></div>
+    <form id="f" novalidate>
+      <div><span class="lbl">Day</span><div class="chips" id="days"></div></div>
+      <div><span class="lbl">Time</span><div class="chips" id="times"></div></div>
+      <div><label class="lbl" for="svc">Reason for visit</label><select id="svc"><option>Check-up and cleaning</option><option>Filling or root canal</option><option>Braces or aligners</option><option>Whitening</option><option>Something else</option></select></div>
+      <div><label class="lbl" for="nm">Your name</label><input id="nm" type="text" autocomplete="name" placeholder="Full name"></div>
+      <div><label class="lbl" for="ph">Phone number</label><input id="ph" type="tel" autocomplete="tel" placeholder="Phone number"></div>
+      <button class="btn" style="background:#fff;color:var(--deep)" type="submit">Request this slot</button>
+      <p id="ok" role="status">This is a demo form, so nothing was sent. On the real site this goes straight to the clinic's phone and WhatsApp.</p>
+    </form>
+  </div>
+  <div class="visit">
+    <h3>Opening hours</h3>
+    <div id="open" aria-live="polite">Checking…</div>
+    <div class="hours" id="hours">
+      <div data-d="1,2,3,4,5,6"><span>Monday to Saturday</span><span class="num">10 am – 8 pm</span></div>
+      <div data-d="0"><span>Sunday</span><span class="num">10 am – 1 pm</span></div>
+      <div><span>Emergencies</span><span>Call any time</span></div>
+    </div>
+    <iframe class="map" title="Map of the clinic area" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=73.7930%2C18.4990%2C73.8230%2C18.5170&amp;layer=mapnik&amp;marker=18.5080%2C73.8080"></iframe>
+    <p class="addr" id="addr">Paud Road, Pune · +91 98765 43210 (placeholder)</p>
+  </div>
 </div></section>
 </main>
 
-<footer><div class="wrap">Smile Care Dental Clinic · Paud Road, Pune · Placeholder address and phone · Sample design</div></footer>
-<a class="wa" href="#book">Chat on WhatsApp</a>
+<footer><div class="wrap">Smile Care Dental Clinic · Sample design only. All names, prices and contact details are placeholders.</div></footer>
+
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+919876543210"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
+  <a href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.800 7L4 20l1.100-4A8 8 0 1 1 20 12Z"/></svg>Chat</a>
+  <a class="p" href="#book">Book a visit</a>
+</nav>
+
 <script>
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+(function(){
+  // Currency and market variants: clinic.html?c=aed | gbp | usd (default: INR)
+  var M={
+    inr:{sym:"₹",city:"Paud Road, Pune · +91 98765 43210 (placeholder)",p:[500,800,25000,3500,400,"On consultation"]},
+    aed:{sym:"AED ",city:"Ajman, UAE · +971 50 000 0000 (placeholder)",p:[150,250,6000,900,150,"On consultation"]},
+    gbp:{sym:"£",city:"High Street, London · +44 20 0000 0000 (placeholder)",p:[60,90,2200,350,40,"On consultation"]},
+    usd:{sym:"$",city:"Main Street, Austin · +1 512 000 0000 (placeholder)",p:[90,150,3500,450,80,"On consultation"]}
+  };
+  var q=(new URLSearchParams(location.search).get("c")||"inr").toLowerCase();
+  var m=M[q]||M.inr;
+  var T=[
+    ["Check-up and cleaning","Full exam, scaling and polish, with advice for home care."],
+    ["Fillings and root canal","Comfortable treatment that saves the natural tooth."],
+    ["Braces and clear aligners","A clear plan and timeline for teens and adults."],
+    ["Teeth whitening","A brighter smile in a single sitting."],
+    ["Children's dentistry","A friendly first visit and cavity prevention."],
+    ["Dentures and implants","Replace missing teeth so you can eat and smile again."]
+  ];
+  var h="";
+  T.forEach(function(t,i){
+    var v=m.p[i], price=typeof v==="number"?'<span class="num">'+m.sym+v.toLocaleString("en-US")+'</span><small>from</small>':v;
+    h+='<a href="#book"><h3>'+t[0]+'</h3><p>'+t[1]+'</p><div class="pr">'+price+'</div></a>';
+  });
+  document.getElementById("tx").innerHTML=h;
+  document.getElementById("addr").textContent=m.city;
+
+  // booking chips: next 6 days, fixed time slots
+  var days=document.getElementById("days"),times=document.getElementById("times"),d=new Date(),out="",c=0;
+  while(c<6){
+    if(d.getDay()!==0||c>=0){
+      var wd=d.toLocaleDateString("en-GB",{weekday:"short"}),dt=d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+      out+='<label class="chip"><input type="radio" name="day" value="'+dt+'"'+(c===0?" checked":"")+'><span>'+wd+'<small>'+dt+'</small></span></label>';
+      c++;
+    }
+    d.setDate(d.getDate()+1);
+  }
+  days.innerHTML=out;
+  var sl=["10:00 am","11:30 am","1:00 pm","4:30 pm","6:00 pm","7:30 pm"];
+  times.innerHTML=sl.map(function(s,i){return '<label class="chip"><input type="radio" name="time" value="'+s+'"'+(i===3?" checked":"")+'><span class="num">'+s+'</span></label>';}).join("");
+
+  // open now + highlight today
+  var n=new Date(),day=n.getDay(),mins=n.getHours()*60+n.getMinutes();
+  var open=day===0?(mins>=600&&mins<780):(mins>=600&&mins<1200);
+  var o=document.getElementById("open");
+  o.textContent=open?"Open now":"Closed now. Booking is open";
+  if(open)o.className="on";
+  document.querySelectorAll("#hours [data-d]").forEach(function(e){
+    if(e.getAttribute("data-d").split(",").indexOf(String(day))>-1)e.className="today";
+  });
+
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    document.getElementById("ok").style.display="block";
+  });
+})();
 </script>
 </body>
 </html>
