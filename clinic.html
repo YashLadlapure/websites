@@ -285,7 +285,7 @@ footer{padding:30px 0 20px;color:var(--ink2);font-size:13.5px}
       <div><span>Emergencies</span><span>Call any time</span></div>
     </div>
     <iframe class="map" title="Map of the clinic area" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=73.7930%2C18.4990%2C73.8230%2C18.5170&amp;layer=mapnik&amp;marker=18.5080%2C73.8080"></iframe>
-    <p class="addr" id="addr">Paud Road, Pune · +91 00000 00000 (placeholder)</p>
+    <p class="addr" id="addr">Paud Road, Pune · +91 XXXXX XXXXX (placeholder)</p>
   </div>
 </div></section>
 </main>
@@ -302,10 +302,10 @@ footer{padding:30px 0 20px;color:var(--ink2);font-size:13.5px}
 (function(){
   // Currency and market variants: clinic.html?c=aed | gbp | usd (default: INR)
   var M={
-    inr:{sym:"₹",city:"Paud Road, Pune · +91 00000 00000 (placeholder)",p:[500,800,25000,3500,400,"On consultation"]},
-    aed:{sym:"AED ",city:"Ajman, UAE · +971 50 000 0000 (placeholder)",p:[150,250,6000,900,150,"On consultation"]},
-    gbp:{sym:"£",city:"High Street, London · +44 20 0000 0000 (placeholder)",p:[60,90,2200,350,40,"On consultation"]},
-    usd:{sym:"$",city:"Main Street, Austin · +1 512 000 0000 (placeholder)",p:[90,150,3500,450,80,"On consultation"]}
+    inr:{sym:"₹",city:"Paud Road, Pune · +91 XXXXX XXXXX (placeholder)",p:[500,800,25000,3500,400,"On consultation"]},
+    aed:{sym:"AED ",city:"Ajman, UAE · +971 XX XXX XXXX (placeholder)",p:[150,250,6000,900,150,"On consultation"]},
+    gbp:{sym:"£",city:"High Street, London · +44 XX XXXX XXXX (placeholder)",p:[60,90,2200,350,40,"On consultation"]},
+    usd:{sym:"$",city:"Main Street, Austin · +1 XXX XXX XXXX (placeholder)",p:[90,150,3500,450,80,"On consultation"]}
   };
   var q=(new URLSearchParams(location.search).get("c")||"inr").toLowerCase();
   var m=M[q]||M.inr;
