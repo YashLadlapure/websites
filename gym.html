@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101214">
+<title>Sample Site: Forge Fitness Gym</title>
+<meta name="description" content="Sample website design for a gym: membership plans, facilities, weekly class timetable, trainers, FAQ and free trial pass booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101214;--card:#181b1e;--ink:#eceff1;--ink2:#a3adb3;--line:#2a2f33;
+  --fire:#ff5a1f;--fire-d:#e24a12;--paper:#f3f5f6;
+  --r:18px;--ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font-family:Onest,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;accent-color:var(--fire);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+::selection{background:var(--fire);color:#fff}
+:focus-visible{outline:2px solid var(--fire);outline-offset:3px;border-radius:6px}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.005em;text-wrap:balance}
+h1{font-size:clamp(50px,13vw,104px);line-height:.92}
+h2{font-size:clamp(36px,8vw,60px);line-height:.96}
+h3{font-size:24px;line-height:1.05}
+p{text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+
+.strip{background:var(--fire);color:#1a0a03;font-size:12.5px;font-weight:600;text-align:center;padding:8px 14px}
+.strip a{margin-left:8px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(16,18,20,.7);-webkit-backdrop-filter:saturate(150%) blur(16px);backdrop-filter:saturate(150%) blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{text-decoration:none;font:800 28px "Big Shoulders Display",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.logo i{font-style:normal;color:var(--fire)}
+.links{display:none;gap:28px;font-size:14.5px;font-weight:500;color:var(--ink2)}
+.links a{text-decoration:none}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--fire);color:#1a0a03;font:700 15px Onest,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:#ff7340}
+.btn:active{transform:scale(.98)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.btn.line:hover{background:#fff;color:#111}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+
+.hero{display:grid;gap:34px;padding:34px 0 54px}
+.hero-copy .lead{font-size:18px;color:var(--ink2);max-width:44ch;margin:20px 0 28px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:26px}
+.slot{position:absolute;left:14px;right:14px;bottom:-26px;display:flex;align-items:center;gap:14px;padding:14px 14px 14px 16px;border-radius:20px;background:rgba(30,33,36,.62);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 36px -12px rgba(0,0,0,.5)}
+.slot .ic{width:42px;height:42px;border-radius:50%;background:var(--fire);color:#1a0a03;display:grid;place-items:center;flex:none}
+.slot .ic svg{width:20px;height:20px}
+.slot small{display:block;color:var(--ink2);font-size:12.5px}
+.slot strong{font-size:15px}
+.slot .btn{margin-left:auto}
+.hero-copy>*{animation:rise .9s var(--ease) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+.facts{display:grid;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
+.facts div{display:flex;gap:12px;align-items:flex-start;padding:16px 2px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+.facts div:last-child{border:0}
+.facts svg{width:20px;height:20px;color:var(--fire);flex:none;margin-top:2px}
+.facts b{color:var(--ink);font-weight:600}
+
+section{padding:64px 0}
+.head{max-width:560px;margin-bottom:30px}
+.head p{color:var(--ink2);margin-top:12px}
+
+.tx{border-top:1px solid #fff}
+.tx a{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:22px 2px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s}
+.tx a:hover{background:rgba(255,90,31,.07)}
+.tx h3{font-size:26px}
+.tx h3 em{font:600 12px Onest,sans-serif;font-style:normal;text-transform:none;letter-spacing:0;background:var(--fire);color:#1a0a03;padding:3px 9px;border-radius:999px;margin-left:10px;vertical-align:5px}
+.tx p{grid-column:1;color:var(--ink2);font-size:14.5px}
+.tx .pr{grid-column:2;grid-row:1/3;align-self:center;text-align:right;font:800 30px "Big Shoulders Display",sans-serif;white-space:nowrap}
+.tx .pr small{display:block;font:400 12px Onest,sans-serif;color:var(--ink2)}
+.note{margin-top:14px;color:var(--ink2);font-size:13.5px}
+
+.gal{display:grid;gap:12px}
+.gal figure{position:relative;border-radius:22px;overflow:hidden}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:12px;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;background:rgba(16,18,20,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14)}
+
+.tt{border-top:1px solid #fff}
+.tt div{display:grid;grid-template-columns:96px 1fr;gap:6px 16px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.tt b{font-weight:600}
+.tt span{color:var(--ink2);font-size:14.5px}
+
+.docs{display:grid;gap:14px}
+.doc{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:center;padding:20px;background:var(--card);border-radius:var(--r);border:1px solid var(--line)}
+.mono{width:72px;height:72px;border-radius:50%;background:var(--fire);color:#1a0a03;display:grid;place-items:center;font:800 32px "Big Shoulders Display",sans-serif}
+.doc b{font-size:17px;display:block}
+.doc span{color:var(--ink2);font-size:14.5px;display:block}
+.doc em{font-style:normal;font-size:13px;color:var(--fire);font-weight:600}
+
+.revs{display:grid;gap:26px}
+.rev blockquote{font:600 22px/1.3 Onest,sans-serif;letter-spacing:-.01em}
+.rev cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--ink2)}
+
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid #fff}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 2px;font-weight:600;font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:18px;height:18px;flex:none;background:linear-gradient(#fff,#fff) center/100% 1.8px no-repeat,linear-gradient(#fff,#fff) center/1.8px 100% no-repeat;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 2px 22px;color:var(--ink2);max-width:62ch;font-size:15px}
+
+.join{background:var(--paper);color:#101214}
+.join h2{color:#101214}
+.join .head p{color:#4b565c}
+.bk{display:grid;gap:34px}
+form{display:grid;gap:18px}
+.lbl{font-size:13px;color:#4b565c;font-weight:600;margin-bottom:8px;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;color:#111}
+.chip span{display:block;padding:10px 16px;border-radius:12px;border:1px solid #b7c0c5;font-size:14px;font-weight:500;line-height:1.25;text-align:center;background:#fff}
+.chip input:checked+span{background:#101214;color:#fff;border-color:#101214}
+.chip input:focus-visible+span{outline:2px solid var(--fire);outline-offset:2px}
+input[type=text],input[type=tel]{font:inherit;width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid #b7c0c5;background:#fff;color:#101214}
+input::placeholder{color:#6d787e}
+#ok{display:none;padding:14px 16px;border-radius:12px;background:#e6ebed;font-size:14.5px}
+.visit h3{margin-bottom:12px;font:600 16px Onest,sans-serif;text-transform:none;color:#101214}
+.hours{display:grid;margin-bottom:22px;font-size:15px}
+.hours div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #cdd5d9}
+.hours div.today{font-weight:700}
+#open{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:14px;color:#374248}
+#open::before{content:"";width:8px;height:8px;border-radius:50%;background:#8a959b}
+#open.on::before{background:#16a34a}
+.map{width:100%;height:210px;border:0;border-radius:18px;filter:grayscale(.3)}
+.addr{margin:14px 0 0;font-size:14.5px;color:#4b565c}
+footer{padding:30px 0 20px;color:var(--ink2);font-size:13.5px}
+
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:8px;border-radius:22px;background:rgba(30,33,36,.7);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 34px -10px rgba(0,0,0,.6)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:15px;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink)}
+.bar a svg{width:18px;height:18px}
+.bar a.p{background:var(--fire);color:#1a0a03}
+
+@media(min-width:820px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .links{display:flex}
+  .hero{grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;padding:56px 0 72px}
+  .hero-photo img{aspect-ratio:4/5;object-position:62% 40%}
+  .slot{left:-34px;right:auto;bottom:34px;max-width:380px}
+  .facts{grid-template-columns:repeat(3,1fr);gap:28px;border-bottom:0}
+  .facts div{border:0}
+  .gal{grid-template-columns:1.3fr 1fr 1fr}
+  .gal img{aspect-ratio:3/4}
+  .tt div{grid-template-columns:140px 1fr 140px}
+  .docs{grid-template-columns:repeat(3,1fr)}
+  .revs{grid-template-columns:repeat(3,1fr);gap:36px}
+  .bk{grid-template-columns:1.1fr .9fr;gap:72px}
+  section{padding:88px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Sample website design by Yash Ladlapure. Gym name, trainers, prices and contact details are placeholders.<a href="index.html#samples">All samples</a></div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Forge Fitness home">Forge<i>.</i>Fitness</a>
+  <nav class="links" aria-label="Sections"><a href="#plans">Plans</a><a href="#floor">The gym</a><a href="#classes">Classes</a><a href="#trainers">Trainers</a><a href="#join">Free pass</a></nav>
+  <a class="btn sm" href="#join">Free day pass</a>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>Train properly. Start this week.</h1>
+      <p class="lead">Strength floor, cardio, group classes and coaches who actually watch your form. Try a free day pass before you pay for anything.</p>
+      <div class="actions"><a class="btn" href="#join">Get a free day pass</a><a class="btn line" href="#plans">See plans and prices</a></div>
+    </div>
+    <div class="hero-photo">
+      <img src="img/gym-coach.jpg" width="1400" height="933" alt="A coach guiding a client through a dumbbell press" fetchpriority="high">
+      <div class="slot" role="group" aria-label="Opening hours today">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+        <div><small>Open today</small><strong class="num" id="today">5:30 am – 10:30 pm</strong></div>
+        <a class="btn sm" href="#join">Join</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Free day pass.</b> Try the gym before you decide.</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/></svg><span><b>Coaches on the floor.</b> Form checks and a plan in your first week.</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-3 7.6-7 9.5-4-1.9-7-5.2-7-9.5V6l7-3Z"/></svg><span><b>No hidden fees.</b> The price you see is the price you pay.</span></div>
+  </div>
+</div>
+
+<section id="plans"><div class="wrap">
+  <div class="head"><h2>Memberships</h2><p>All plans include the full gym floor, locker rooms and group classes. Longer plans cost less per month.</p></div>
+  <div class="tx" id="tx"></div>
+  <p class="note">Sample prices. Your real plans and offers appear here.</p>
+</div></section>
+
+<section id="floor"><div class="wrap">
+  <div class="head"><h2>Inside the gym</h2><p>Sample photography. Your own gym photos go here.</p></div>
+  <div class="gal">
+    <figure><img src="img/gym-floor.jpg" width="1400" height="933" alt="Bright gym floor with treadmills and lockers" loading="lazy"><figcaption>Cardio zone</figcaption></figure>
+    <figure><img src="img/gym-racks.jpg" width="1400" height="933" alt="Racks of medicine balls and weight plates" loading="lazy"><figcaption>Strength and conditioning</figcaption></figure>
+    <figure><img src="img/gym-train.jpg" width="1400" height="788" alt="A trainer coaching a client on a floor mat" loading="lazy" style="object-position:40% 50%"><figcaption>Mobility and core</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="classes"><div class="wrap">
+  <div class="head"><h2>Weekly classes</h2><p>Included in every membership. Sample timetable.</p></div>
+  <div class="tt">
+    <div><b>Mon, Wed, Fri</b><span>Strength basics</span><span class="num">6:30 am</span></div>
+    <div><b>Tue, Thu</b><span>HIIT conditioning</span><span class="num">7:00 am</span></div>
+    <div><b>Mon to Fri</b><span>Evening circuit</span><span class="num">7:00 pm</span></div>
+    <div><b>Saturday</b><span>Mobility and stretch</span><span class="num">8:00 am</span></div>
+    <div><b>Sunday</b><span>Open floor, coach on duty</span><span class="num">8:00 am</span></div>
+  </div>
+</div></section>
+
+<section id="trainers"><div class="wrap">
+  <div class="head"><h2>Your coaches</h2><p>Placeholder profiles. These are replaced with your real coaches, certifications and photos.</p></div>
+  <div class="docs">
+    <div class="doc"><div class="mono">K</div><div><b>Karan</b><span>Strength and fat loss</span><em>9 years coaching</em></div></div>
+    <div class="doc"><div class="mono">M</div><div><b>Meera</b><span>Women's training, mobility</span><em>7 years coaching</em></div></div>
+    <div class="doc"><div class="mono">D</div><div><b>Dev</b><span>HIIT and conditioning</span><em>6 years coaching</em></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>What members say</h2><p>Sample wording. Real Google reviews are shown here once you approve them.</p></div>
+  <div class="revs">
+    <figure class="rev"><blockquote>“First gym where a coach corrected my squat in week one. I feel stronger and nothing hurts.”</blockquote><cite>Sample review, member</cite></figure>
+    <figure class="rev"><blockquote>“Clean, never overcrowded, and the early slot fits my job.”</blockquote><cite>Sample review, member</cite></figure>
+    <figure class="rev"><blockquote>“Joined after the free day pass. Straight pricing, no pushy sales.”</blockquote><cite>Sample review, member</cite></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>Before you join</h2></div>
+  <div id="faq" style="max-width:760px">
+    <details><summary>I have never trained before. Is that okay?</summary><p>Yes. Your first week includes a coach walkthrough, a simple starter plan, and form checks on the main lifts.</p></details>
+    <details><summary>Can I pause my membership?</summary><p>Yes. Travel, illness or exams: tell us and we freeze your plan for the days you miss.</p></details>
+    <details><summary>Is personal training included?</summary><p>Group classes and floor coaching are included. One-to-one personal training is a separate, optional add-on.</p></details>
+    <details><summary>How do I pay?</summary><p>Cards, UPI and cash. This list is edited to match the real gym.</p></details>
+  </div>
+</div></section>
+
+<section class="join" id="join"><div class="wrap bk">
+  <div>
+    <div class="head"><h2>Get your free day pass</h2><p>Tell us your goal and a good time. We confirm by WhatsApp and have a coach ready for your visit.</p></div>
+    <form id="f" novalidate>
+      <div><span class="lbl">Your main goal</span><div class="chips" id="goal"></div></div>
+      <div><label class="lbl" for="nm">Your name</label><input id="nm" type="text" autocomplete="name" placeholder="Full name"></div>
+      <div><label class="lbl" for="ph">Phone number</label><input id="ph" type="tel" autocomplete="tel" placeholder="Phone number"></div>
+      <button class="btn" type="submit" style="background:#101214;color:#fff">Request my free pass</button>
+      <p id="ok" role="status">This is a demo form, so nothing was sent. On the real site this goes straight to the gym's phone and WhatsApp.</p>
+    </form>
+  </div>
+  <div class="visit">
+    <h3>Opening hours</h3>
+    <div id="open" aria-live="polite">Checking…</div>
+    <div class="hours" id="hours">
+      <div data-d="1,2,3,4,5,6"><span>Monday to Saturday</span><span class="num">5:30 am – 10:30 pm</span></div>
+      <div data-d="0"><span>Sunday</span><span class="num">8:00 am – 12:00 pm</span></div>
+    </div>
+    <iframe class="map" title="Map of the gym area" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=73.7700%2C18.5500%2C73.8000%2C18.5700&amp;layer=mapnik&amp;marker=18.5600%2C73.7850"></iframe>
+    <p class="addr" id="addr">Baner, Pune · +91 XXXXX XXXXX (placeholder)</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Forge Fitness · Sample design only. All names, prices and contact details are placeholders.</div></footer>
+
+<nav class="bar" aria-label="Quick actions">
+  <a href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
+  <a href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg>Chat</a>
+  <a class="p" href="#join">Free day pass</a>
+</nav>
+
+<script>
+(function(){
+  // Market variants: gym.html?c=aed | gbp | usd (default INR). Dummy contact numbers only.
+  var M={
+    inr:{sym:"₹",city:"Baner, Pune · +91 XXXXX XXXXX (placeholder)",p:[1500,3900,11000]},
+    aed:{sym:"AED ",city:"Ajman, UAE · +971 XX XXX XXXX (placeholder)",p:[250,650,2200]},
+    gbp:{sym:"£",city:"High Street, London · +44 XX XXXX XXXX (placeholder)",p:[35,90,320]},
+    usd:{sym:"$",city:"Main Street, Austin · +1 XXX XXX XXXX (placeholder)",p:[45,120,420]}
+  };
+  var q=(new URLSearchParams(location.search).get("c")||"inr").toLowerCase();
+  var m=M[q]||M.inr, f=function(v){return m.sym+v.toLocaleString("en-US");};
+  var T=[["1 month","Pay monthly, cancel any time.","",m.p[0],"total"],
+         ["3 months","A full training block with a coach-built plan.","Popular",m.p[1],"total"],
+         ["12 months","The lowest cost per month for the whole year.","Best value",m.p[2],"total"]];
+  var h="";
+  T.forEach(function(t){
+    h+='<a href="#join"><h3>'+t[0]+(t[2]?'<em>'+t[2]+'</em>':'')+'</h3><p>'+t[1]+' Works out to '+f(Math.round(t[3]/(t[0]==="1 month"?1:t[0]==="3 months"?3:12)))+' a month.</p><div class="pr num">'+f(t[3])+'<small>'+t[4]+'</small></div></a>';
+  });
+  document.getElementById("tx").innerHTML=h;
+  document.getElementById("addr").textContent=m.city;
+
+  var g=["Lose weight","Build muscle","Get fitter","Not sure yet"];
+  document.getElementById("goal").innerHTML=g.map(function(x,i){return '<label class="chip"><input type="radio" name="goal" value="'+x+'"'+(i===0?" checked":"")+'><span>'+x+'</span></label>';}).join("");
+
+  var n=new Date(),day=n.getDay(),mins=n.getHours()*60+n.getMinutes();
+  var open=day===0?(mins>=480&&mins<720):(mins>=330&&mins<1350),o=document.getElementById("open");
+  document.getElementById("today").textContent=day===0?"8:00 am – 12:00 pm":"5:30 am – 10:30 pm";
+  o.textContent=open?"Open now":"Closed now";
+  if(open)o.className="on";
+  document.querySelectorAll("#hours [data-d]").forEach(function(e){if(e.getAttribute("data-d").split(",").indexOf(String(day))>-1)e.className="today";});
+
+  document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();document.getElementById("ok").style.display="block";});
+})();
+</script>
+</body>
+</html>
