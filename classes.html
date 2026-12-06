@@ -2,99 +2,298 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Sample: Aarambh Classes, Coaching in Pune</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1f4f9">
+<title>Sample Site: Aarambh Classes, Coaching for 11th and 12th</title>
+<meta name="description" content="Sample website design for a coaching class: batches and fees, how teaching works, teachers, parent reviews, FAQ and online enquiry.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0d1f4a;--ink:#101828;--muted:#566070;--bg:#f6f8fc;--yellow:#ffc21a;--line:#dde3ef}
+:root{
+  --bg:#f1f4f9;--paper:#fff;--ink:#0f1b33;--ink2:#46536b;--line:#dce2ec;
+  --navy:#13264a;--amber:#f2b01e;--amber-d:#d99a0b;--sky:#e3eaf6;
+  --r:18px;--ease:cubic-bezier(.16,1,.3,1);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Inter Tight",system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font-family:Onest,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;accent-color:var(--navy);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+::selection{background:var(--amber);color:var(--ink)}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:6px}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-.note{background:var(--ink);color:#d6dbe6;font-size:12px;text-align:center;padding:8px 12px}
-.note a{text-decoration:underline;margin-left:8px}
-header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{font-family:Outfit,sans-serif;font-weight:800;font-size:22px;text-decoration:none;color:var(--navy)}
-.logo b{background:var(--yellow);padding:1px 7px;border-radius:6px;margin-right:4px}
-.btn{display:inline-block;background:var(--navy);color:#fff;font-weight:600;font-size:14px;padding:12px 20px;border-radius:10px;text-decoration:none}
-.btn.y{background:var(--yellow);color:var(--ink)}
-.hero{background:var(--navy);color:#fff;padding:64px 0 70px}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
-h1{font-family:Outfit,sans-serif;font-size:clamp(38px,7vw,72px);line-height:1.02;font-weight:800;letter-spacing:-.025em}
-h1 span{color:var(--yellow)}
-.hero p{color:#c4cde4;font-size:17px;max-width:44ch;margin:18px 0 26px}
-.stats{display:grid;gap:12px}
-.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px}
-.stat b{display:block;font-family:Outfit,sans-serif;font-size:30px;color:var(--yellow);line-height:1.1}
-.stat span{font-size:13px;color:#c4cde4}
-section{padding:56px 0}
-h2{font-family:Outfit,sans-serif;font-size:clamp(28px,4.5vw,40px);font-weight:700;color:var(--navy);margin-bottom:22px;letter-spacing:-.02em}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--navy)}
-td{padding:16px 12px;border-bottom:1px solid var(--line)}
-td:first-child{font-weight:600;color:var(--navy)}
-td b{color:var(--navy)}
-.tag{display:inline-block;background:#fff4cf;color:#7a5a00;border-radius:999px;font-size:12px;font-weight:600;padding:2px 10px}
-.alt{background:var(--bg)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
-.card h3{font-family:Outfit,sans-serif;font-size:19px;color:var(--navy);margin-bottom:6px}
-.card p{color:var(--muted);font-size:15px}
-form{display:grid;gap:12px;max-width:480px}
-input,select{font:inherit;padding:14px;border-radius:10px;border:1px solid var(--line);background:#fff}
-#ok{display:none;color:#0a7a3d;font-weight:600}
-footer{padding:26px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:22px}.grid3{grid-template-columns:1fr}.sc{overflow-x:auto}table{min-width:520px}}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,8.6vw,66px);line-height:1.02}
+h2{font-size:clamp(28px,5.2vw,42px);line-height:1.08}
+h3{font-size:20px;line-height:1.2}
+p{text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+
+.strip{background:var(--navy);color:#cdd8ee;font-size:12.5px;text-align:center;padding:8px 14px}
+.strip a{color:#fff;margin-left:8px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(241,244,249,.74);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid rgba(15,27,51,.09)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.logo b{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--navy);color:var(--amber);font-size:17px}
+.links{display:none;gap:28px;font-size:14.5px;font-weight:500;color:var(--ink2)}
+.links a{text-decoration:none}
+.links a:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--navy);color:#fff;font:600 15px Onest,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:#0c1a36}
+.btn:active{transform:scale(.98)}
+.btn.am{background:var(--amber);color:var(--ink)}
+.btn.am:hover{background:var(--amber-d)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(15,27,51,.3)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+
+.hero{display:grid;gap:34px;padding:34px 0 54px}
+.hero-copy .lead{font-size:18px;color:var(--ink2);max-width:46ch;margin:20px 0 28px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:26px}
+.slot{position:absolute;left:14px;right:14px;bottom:-26px;display:flex;align-items:center;gap:14px;padding:14px 14px 14px 16px;border-radius:20px;background:rgba(255,255,255,.68);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 14px 36px -12px rgba(0,0,0,.2)}
+.slot .ic{width:42px;height:42px;border-radius:50%;background:var(--amber);color:var(--ink);display:grid;place-items:center;flex:none}
+.slot .ic svg{width:20px;height:20px}
+.slot small{display:block;color:var(--ink2);font-size:12.5px}
+.slot strong{font-size:15px}
+.slot .btn{margin-left:auto}
+.hero-copy>*{animation:rise .9s var(--ease) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+.facts{display:grid;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:34px}
+.facts div{display:flex;gap:12px;align-items:flex-start;padding:16px 2px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+.facts div:last-child{border:0}
+.facts svg{width:20px;height:20px;color:var(--navy);flex:none;margin-top:2px}
+.facts b{color:var(--ink);font-weight:600}
+
+section{padding:64px 0}
+.head{max-width:560px;margin-bottom:30px}
+.head p{color:var(--ink2);margin-top:10px}
+.tint{background:var(--sky)}
+
+.tx{border-top:1px solid var(--ink)}
+.tx a{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:20px 2px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s}
+.tx a:hover{background:rgba(19,38,74,.05)}
+.tx h3{font-size:18px}
+.tx p{grid-column:1;color:var(--ink2);font-size:14.5px}
+.tx .pr{grid-column:2;grid-row:1/3;align-self:center;text-align:right;font-weight:700;white-space:nowrap}
+.tx .pr small{display:block;font-weight:400;color:var(--ink2);font-size:12px}
+.tx em{font-style:normal;font-size:12px;font-weight:600;background:var(--amber);color:var(--ink);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.note{margin-top:14px;color:var(--ink2);font-size:13.5px}
+
+.split{display:grid;gap:28px;align-items:center}
+.split img{width:100%;border-radius:24px;object-fit:cover;aspect-ratio:4/3}
+.steps{list-style:none;margin-top:26px;display:grid;gap:22px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.steps li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps b{display:block;font-size:16px}
+.steps span{color:var(--ink2);font-size:14.5px}
+
+.docs{display:grid;gap:14px}
+.doc{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:center;padding:20px;background:var(--paper);border-radius:var(--r);border:1px solid var(--line)}
+.mono{width:72px;height:72px;border-radius:50%;background:var(--navy);color:var(--amber);display:grid;place-items:center;font:700 26px "Bricolage Grotesque",sans-serif}
+.doc b{font-size:17px;display:block}
+.doc span{color:var(--ink2);font-size:14.5px;display:block}
+.doc em{font-style:normal;font-size:13px;color:var(--navy);font-weight:600}
+
+.revs{display:grid;gap:26px}
+.rev blockquote{font:600 20px/1.4 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+.rev cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--ink2)}
+
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 2px;font-weight:600;font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:18px;height:18px;flex:none;background:linear-gradient(var(--ink),var(--ink)) center/100% 1.8px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.8px 100% no-repeat;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 2px 22px;color:var(--ink2);max-width:62ch;font-size:15px}
+
+.book{background:var(--navy);color:#e2e9f6}
+.book h2{color:#fff}
+.book .head p{color:#a8b7d3}
+.bk{display:grid;gap:34px}
+form{display:grid;gap:18px}
+.lbl{font-size:13px;color:#a8b7d3;font-weight:600;margin-bottom:8px;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;color:#fff}
+.chip span{display:block;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.26);font-size:14px;font-weight:500;line-height:1.25;text-align:center;min-width:64px}
+.chip input:checked+span{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.chip input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+input[type=text],input[type=tel]{font:inherit;width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.07);color:#fff}
+input::placeholder{color:#93a4c4}
+#ok{display:none;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14.5px}
+.visit h3{color:#fff;margin-bottom:12px;font-family:Onest,sans-serif;font-size:16px;font-weight:600;letter-spacing:0}
+.hours{display:grid;margin-bottom:22px;font-size:15px}
+.hours div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.hours div.today{color:#fff;font-weight:600}
+#open{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:14px}
+#open::before{content:"";width:8px;height:8px;border-radius:50%;background:#7f90b0}
+#open.on::before{background:#4ade80}
+.map{width:100%;height:210px;border:0;border-radius:18px;filter:saturate(.8)}
+.addr{margin:14px 0 0;font-size:14.5px;color:#a8b7d3}
+footer{padding:30px 0 20px;color:var(--ink2);font-size:13.5px}
+
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:8px;border-radius:22px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);border:1px solid rgba(255,255,255,.78);box-shadow:0 12px 34px -10px rgba(0,0,0,.22)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:15px;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink)}
+.bar a svg{width:18px;height:18px}
+.bar a.p{background:var(--navy);color:#fff}
+
+@media(min-width:820px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .links{display:flex}
+  .hero{grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:56px 0 72px}
+  .hero-photo img{aspect-ratio:5/6;object-position:42% 45%}
+  .slot{left:-34px;right:auto;bottom:34px;max-width:380px}
+  .facts{grid-template-columns:repeat(3,1fr);gap:28px;border-bottom:0}
+  .facts div{border:0}
+  .split{grid-template-columns:1fr 1fr;gap:64px}
+  .docs{grid-template-columns:repeat(3,1fr)}
+  .revs{grid-template-columns:repeat(3,1fr);gap:36px}
+  .bk{grid-template-columns:1.1fr .9fr;gap:72px}
+  .tx a{grid-template-columns:1.1fr 1.2fr auto;align-items:center}
+  .tx p{grid-column:2}
+  .tx .pr{grid-column:3;grid-row:1}
+  section{padding:88px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="note">Sample design. Name, fees and details are placeholders.<a href="index.html#samples" target="_top">All samples</a></div>
-<header><div class="wrap nav"><a class="logo" href="#top"><b>A</b>arambh Classes</a><a class="btn y" href="#enquire">Enquire now</a></div></header>
+<div class="strip">Sample website design by Yash Ladlapure. Institute name, teachers, fees and contact details are placeholders.<a href="index.html#samples">All samples</a></div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Aarambh Classes home"><b>A</b>Aarambh</a>
+  <nav class="links" aria-label="Sections"><a href="#batches">Batches</a><a href="#method">How we teach</a><a href="#teachers">Teachers</a><a href="#faq">FAQ</a><a href="#enquire">Enquire</a></nav>
+  <a class="btn am sm" href="#enquire">Enquire now</a>
+</div></header>
+
 <main id="top">
-<div class="hero"><div class="wrap">
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>Small batches. Steady marks. Parents in the loop.</h1>
+      <p class="lead">Focused coaching for 11th and 12th Science and Commerce. A weekly test, a daily doubt hour, and a monthly update to your phone.</p>
+      <div class="actions"><a class="btn am" href="#enquire">Enquire about a batch</a><a class="btn line" href="#batches">See batches and fees</a></div>
+    </div>
+    <div class="hero-photo">
+      <img src="img/classes-study.jpg" width="1400" height="933" alt="A student studying at a table with a notice board behind" fetchpriority="high">
+      <div class="slot" role="group" aria-label="Admissions">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 12 3l8 3.5-8 3.5-8-3.5Z"/><path d="M7 9v5c0 1.500 2.200 3 5 3s5-1.500 5-3V9"/></svg></div>
+        <div><small>Admissions open</small><strong>12th Science starts in January</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.500 19c.5-3 2.800-5 5.500-5s5 2 5.500 5"/><circle cx="17" cy="9" r="2.200"/><path d="M16.500 14.200c2.200.2 3.800 1.800 4.200 4.300"/></svg><span><b>Small batches.</b> At most 20 students, so every doubt gets answered.</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span><b>Weekly tests.</b> Marks are shared with students and parents.</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg><span><b>Daily doubt hour.</b> A fixed hour every day just for questions.</span></div>
+  </div>
+</div>
+
+<section id="batches"><div class="wrap">
+  <div class="head"><h2>Batches and yearly fees</h2><p>Fees are for the full academic year. Instalments can be arranged.</p></div>
+  <div class="tx">
+    <a href="#enquire"><h3>11th Science</h3><p>Physics, Chemistry, Maths · 5 pm to 8 pm</p><div class="pr num">₹45,000<small>per year</small></div></a>
+    <a href="#enquire"><h3>12th Science<em>Starts Jan</em></h3><p>Physics, Chemistry, Maths · 4 pm to 7 pm</p><div class="pr num">₹48,000<small>per year</small></div></a>
+    <a href="#enquire"><h3>11th Commerce</h3><p>Accounts, Economics, OC · 4 pm to 7 pm</p><div class="pr num">₹30,000<small>per year</small></div></a>
+    <a href="#enquire"><h3>12th Commerce</h3><p>Accounts, Economics, OC · 3 pm to 6 pm</p><div class="pr num">₹32,000<small>per year</small></div></a>
+  </div>
+  <p class="note">Sample fees. Your real batches, timings and fees are shown here.</p>
+</div></section>
+
+<section class="tint" id="method"><div class="wrap split">
+  <img src="img/classes-students.jpg" width="1400" height="1050" alt="Four students smiling together outdoors" loading="lazy">
   <div>
-    <h1>Small batches. <span>Clear results.</span></h1>
-    <p>Focused coaching for 11th and 12th Science and Commerce in Karve Nagar, Pune. Weekly tests, doubt-solving every day and regular parent updates.</p>
-    <a class="btn y" href="#enquire">Enquire now</a>
-  </div>
-  <div class="stats">
-    <div class="stat"><b>20</b><span>students per batch, at most</span></div>
-    <div class="stat"><b>Weekly</b><span>tests with marks shared</span></div>
-    <div class="stat"><b>Daily</b><span>doubt-solving hour</span></div>
-  </div>
-</div></div>
-
-<section><div class="wrap">
-  <h2>Batches and fees</h2>
-  <div class="sc"><table>
-    <tr><th>Batch</th><th>Subjects</th><th>Timing</th><th>Fee / year</th></tr>
-    <tr><td>11th Science</td><td>Physics, Chemistry, Maths</td><td>5 pm – 8 pm</td><td><b>₹45,000</b></td></tr>
-    <tr><td>12th Science <span class="tag">Starts Jan</span></td><td>Physics, Chemistry, Maths</td><td>4 pm – 7 pm</td><td><b>₹48,000</b></td></tr>
-    <tr><td>11th Commerce</td><td>Accounts, Economics, OC</td><td>4 pm – 7 pm</td><td><b>₹30,000</b></td></tr>
-    <tr><td>12th Commerce</td><td>Accounts, Economics, OC</td><td>3 pm – 6 pm</td><td><b>₹32,000</b></td></tr>
-  </table></div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-  <h2>How we teach</h2>
-  <div class="grid3">
-    <div class="card"><h3>Concepts first</h3><p>Every chapter starts with the idea, then practice, so students understand instead of memorising.</p></div>
-    <div class="card"><h3>Weekly tests</h3><p>A short test every week, checked quickly, with a note on what to revise.</p></div>
-    <div class="card"><h3>Parents in the loop</h3><p>A monthly progress update on WhatsApp so you always know where your child stands.</p></div>
+    <h2>How we teach</h2>
+    <p style="color:var(--ink2);margin-top:10px;max-width:48ch">The same simple routine every week, so students always know what to do next.</p>
+    <ol class="steps">
+      <li><div><b>Concepts first</b><span>Every chapter starts with the idea, then practice, so students understand instead of memorising.</span></div></li>
+      <li><div><b>A short test every week</b><span>Checked within two days, with a note on exactly what to revise.</span></div></li>
+      <li><div><b>Parents stay informed</b><span>A monthly progress update on WhatsApp, so you always know where your child stands.</span></div></li>
+    </ol>
   </div>
 </div></section>
 
-<section id="enquire"><div class="wrap">
-  <h2>Enquire about a batch</h2>
-  <form id="f"><input required placeholder="Student name"><input required type="tel" placeholder="Parent phone number"><select><option>11th Science</option><option>12th Science</option><option>11th Commerce</option><option>12th Commerce</option></select><button class="btn y" type="submit" style="border:0;cursor:pointer">Request a call back</button><p id="ok">This is a demo form, so nothing was sent.</p></form>
+<section id="teachers"><div class="wrap">
+  <div class="head"><h2>Your teachers</h2><p>Placeholder profiles. These are replaced with your real faculty, qualifications and photos.</p></div>
+  <div class="docs">
+    <div class="doc"><div class="mono">P</div><div><b>Mr. P. Joshi</b><span>Physics and Maths</span><em>12 years teaching</em></div></div>
+    <div class="doc"><div class="mono">S</div><div><b>Ms. S. Deshmukh</b><span>Chemistry</span><em>9 years teaching</em></div></div>
+    <div class="doc"><div class="mono">A</div><div><b>Mr. A. Kale</b><span>Accounts and Economics</span><em>11 years teaching</em></div></div>
+  </div>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <div class="head"><h2>What parents say</h2><p>Sample wording. Real parent and student feedback is shown here once you approve it.</p></div>
+  <div class="revs">
+    <figure class="rev"><blockquote>“The weekly test and the WhatsApp update mean I never have to guess how my son is doing.”</blockquote><cite>Sample review, parent of an 11th Science student</cite></figure>
+    <figure class="rev"><blockquote>“Small batch, and the teacher actually knows my name. I finally ask my doubts.”</blockquote><cite>Sample review, 12th Commerce student</cite></figure>
+    <figure class="rev"><blockquote>“Clear fees from day one, no hidden charges, and the timings suit school hours.”</blockquote><cite>Sample review, parent</cite></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <h2>Questions parents ask</h2>
+    <div id="faq" style="margin-top:24px">
+      <details><summary>Can my child attend a demo class?</summary><p>Yes. Request a demo in the form below, and we will confirm a day and batch by phone.</p></details>
+      <details><summary>Can the fee be paid in instalments?</summary><p>Yes. Fees can be split into two or three payments across the year. Details are shared at admission.</p></details>
+      <details><summary>What if my child misses a class?</summary><p>Notes and the day's practice sheet are shared, and the doubt hour covers anything missed.</p></details>
+      <details><summary>How will I know how my child is performing?</summary><p>You get test marks after every weekly test and a short progress note on WhatsApp every month.</p></details>
+    </div>
+  </div>
+  <img src="img/classes-study.jpg" width="1400" height="933" alt="A student concentrating on her notes" loading="lazy" style="object-position:50% 40%">
+</div></section>
+
+<section class="book" id="enquire"><div class="wrap bk">
+  <div>
+    <div class="head"><h2>Enquire about a batch</h2><p>Share a few details. We call back the same day to answer questions and fix a demo class.</p></div>
+    <form id="f" novalidate>
+      <div><span class="lbl">Batch</span><div class="chips" id="batch"></div></div>
+      <div><label class="lbl" for="nm">Student's name</label><input id="nm" type="text" autocomplete="name" placeholder="Full name"></div>
+      <div><label class="lbl" for="ph">Parent's phone number</label><input id="ph" type="tel" autocomplete="tel" placeholder="Phone number"></div>
+      <button class="btn am" type="submit">Request a call back</button>
+      <p id="ok" role="status">This is a demo form, so nothing was sent. On the real site this goes straight to the institute's phone and WhatsApp.</p>
+    </form>
+  </div>
+  <div class="visit">
+    <h3>Timings</h3>
+    <div id="open" aria-live="polite">Checking…</div>
+    <div class="hours" id="hours">
+      <div data-d="1,2,3,4,5,6"><span>Monday to Saturday</span><span class="num">3 pm – 8 pm</span></div>
+      <div><span>Office and admissions</span><span class="num">10 am – 8 pm</span></div>
+    </div>
+    <iframe class="map" title="Map of the institute area" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=73.8000%2C18.4800%2C73.8300%2C18.5000&amp;layer=mapnik&amp;marker=18.4900%2C73.8150"></iframe>
+    <p class="addr">Karve Nagar, Pune · +91 XXXXX XXXXX (placeholder)</p>
+  </div>
 </div></section>
 </main>
-<footer><div class="wrap">Aarambh Classes · Karve Nagar, Pune · Placeholder details · Sample design</div></footer>
-<script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'});</script>
+
+<footer><div class="wrap">Aarambh Classes · Sample design only. All names, fees and contact details are placeholders.</div></footer>
+
+<nav class="bar" aria-label="Quick actions">
+  <a href="#enquire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
+  <a href="#enquire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.800 7L4 20l1.100-4A8 8 0 1 1 20 12Z"/></svg>Chat</a>
+  <a class="p" href="#enquire">Enquire now</a>
+</nav>
+
+<script>
+(function(){
+  var b=["11th Science","12th Science","11th Commerce","12th Commerce"];
+  document.getElementById("batch").innerHTML=b.map(function(x,i){return '<label class="chip"><input type="radio" name="batch" value="'+x+'"'+(i===0?" checked":"")+'><span>'+x+'</span></label>';}).join("");
+  var n=new Date(),day=n.getDay(),mins=n.getHours()*60+n.getMinutes(),open=day!==0&&mins>=900&&mins<1200,o=document.getElementById("open");
+  o.textContent=open?"Classes running now":"No class in session. Office replies during the day";
+  if(open)o.className="on";
+  document.querySelectorAll("#hours [data-d]").forEach(function(e){if(e.getAttribute("data-d").split(",").indexOf(String(day))>-1)e.className="today";});
+  document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();document.getElementById("ok").style.display="block";});
+})();
+</script>
 </body>
 </html>
